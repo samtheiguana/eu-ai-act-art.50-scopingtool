@@ -1,0 +1,2324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EU AI Act Article 50 Transparency Scoping Tool</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+    @media print {
+      body * {
+        visibility: hidden;
+      }
+      #printable-summary, #printable-summary * {
+        visibility: visible;
+      }
+      #printable-summary {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        padding: 0;
+        margin: 0;
+        box-shadow: none !important;
+        border: none !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 antialiased selection:bg-indigo-100 selection:text-indigo-900">
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden transition-all duration-200 no-print">
+    <div class="bg-slate-900 text-white text-sm font-medium px-4 py-3 rounded-xl shadow-lg flex items-center gap-2.5 border border-slate-700">
+      <span class="text-emerald-400 font-bold">&#10003;</span>
+      <span id="toast-message">Copied to clipboard</span>
+    </div>
+  </div>
+
+  <!-- README & Assumptions Modal -->
+  <div id="readme-modal" class="fixed inset-0 z-50 hidden bg-slate-900/60 flex items-center justify-center p-4 no-print" onclick="if(event.target === this) toggleReadme(false)">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-2xl max-w-3xl w-full max-h-[88vh] flex flex-col overflow-hidden">
+      <div class="px-6 py-4 bg-slate-900 text-white flex items-center justify-between gap-4">
+        <div>
+          <span class="text-[11px] font-semibold uppercase tracking-wider text-purple-300">Tool Metadata, Citations &amp; Baseline Assumptions</span>
+          <h2 class="text-base sm:text-lg font-bold mt-0.5 flex items-center gap-2">
+            <svg class="w-4 h-4 text-purple-300 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z" />
+            </svg>
+            <span>README · EU AI Act Article 50 Transparency Scoping Tool</span>
+          </h2>
+        </div>
+        <button onclick="toggleReadme(false)" aria-label="Close README" class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <div class="p-6 overflow-y-auto space-y-5 text-sm text-slate-700 leading-relaxed">
+        <!-- Metadata & Authoritative Citations -->
+        <div class="rounded-xl bg-slate-50 border border-slate-200 p-4 space-y-3 text-xs sm:text-sm">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pb-3 border-b border-slate-200">
+            <div>
+              <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Version &amp; Version Date</div>
+              <div class="font-semibold text-slate-900 mt-0.5">v1.0 · 8 December 2026</div>
+            </div>
+            <div>
+              <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Last Updated</div>
+              <div class="font-semibold text-slate-900 mt-0.5">8 December 2026</div>
+            </div>
+            <div>
+              <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Developer</div>
+              <div class="font-semibold text-slate-900 mt-0.5">Sam Jungyun Choi</div>
+            </div>
+          </div>
+
+          <div class="space-y-1.5">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Authoritative Reference Documents</div>
+            <ol class="list-decimal pl-5 space-y-1.5 text-xs sm:text-sm text-slate-700">
+              <li>
+                European Commission, <em>Guidelines on the implementation of the transparency obligations for certain AI systems under Article 50 of Regulation (EU) 2024/1689 (the ‘AI Act’)</em>, C(2026) 7702 final, <strong>5 November 2026</strong>.
+              </li>
+              <li>
+                European AI Office, <em>Code of Practice on Transparency of AI-Generated Content</em>, <strong>10 June 2026</strong>.
+              </li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="bg-indigo-50/70 border border-indigo-200 rounded-xl p-4 text-xs sm:text-sm text-slate-800">
+          <strong class="font-semibold text-indigo-950">Disclaimer:</strong> This tool is for informational purposes only and does not constitute formal legal advice. Please seek legal counsel before relying on the results of this tool.
+        </div>
+
+        <div class="space-y-2.5">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500">Baseline Scoping Assumptions</h3>
+          <ul class="space-y-2.5 text-xs sm:text-sm text-slate-700">
+            <li class="rounded-xl border border-slate-200 p-3.5">
+              <strong class="text-slate-900">1. Commercial / Professional Entity &amp; No Criminal Law-Enforcement Questions:</strong> Assumes the user is a commercial or professional entity rather than a law-enforcement authority. Criminal law-enforcement questions and statutory exemptions for systems authorised by law to detect, prevent, investigate, or prosecute criminal offences (Art. 50(1)–(4), EU AI Act) are omitted from the interview and treated as inapplicable.
+            </li>
+            <li class="rounded-xl border border-slate-200 p-3.5">
+              <strong class="text-slate-900">2. Confirmed AI System (Art. 3(1), EU AI Act):</strong> Assumes the user already knows the tool is an AI system under Art. 3(1), EU AI Act rather than a purely static, rule-based script.
+            </li>
+            <li class="rounded-xl border border-slate-200 p-3.5">
+              <strong class="text-slate-900">3. Confirmed EU Nexus (Art. 2(1), EU AI Act):</strong> Assumes the user already knows the system has an EU nexus (placed on the EU market, put into service in the EU, or outputs used/foreseen in the EU).
+            </li>
+            <li class="rounded-xl border border-slate-200 p-3.5">
+              <strong class="text-slate-900">4. No Statutory Domain Exclusions (Art. 2, EU AI Act):</strong> Assumes the activity does not fall under military, defence, or national security exclusions (Art. 2(3), EU AI Act), sole scientific R&amp;D (Art. 2(6), EU AI Act), pre-market R&amp;D outside real-world testing (Art. 2(8), EU AI Act), standalone non-AI open-source components (Art. 2(12), EU AI Act), or purely personal, non-professional deployer activity (Art. 2(10), EU AI Act).
+            </li>
+            <li class="rounded-xl border border-slate-200 p-3.5">
+              <strong class="text-slate-900">5. First Step — Role Selection (Arts. 3(3)–(4) &amp; 25, EU AI Act):</strong> Starts directly with selecting whether the company acts as a Provider, a Deployer, or Both (including any Art. 25, EU AI Act substantial modification or rebranding).
+            </li>
+            <li class="rounded-xl border border-slate-200 p-3.5">
+              <strong class="text-slate-900">6. Cumulative Applicability &amp; Legal Escalation for Grey Areas:</strong> Multiple duties under Art. 50(1)–(4), EU AI Act can apply concurrently to the same system. Grey areas, mixed purposes, or borderline judgment calls route to Legal Escalation rather than guessing.
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="px-6 py-3.5 bg-slate-50 border-t border-slate-200 flex items-center justify-end">
+        <button onclick="toggleReadme(false)" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold shadow-xs transition">
+          Return to Tool
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Top Black Header Banner -->
+  <header class="bg-slate-900 text-white border-b border-slate-800 sticky top-0 z-30 no-print">
+    <div class="max-w-[1600px] mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="space-y-1">
+        <div class="flex flex-wrap items-center gap-2.5">
+          <svg class="w-4 h-4 text-purple-300 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z" />
+          </svg>
+          <h1 class="text-sm sm:text-base font-semibold tracking-tight text-white">EU AI Act Article 50 Transparency Scoping Tool</h1>
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-purple-300/20 text-purple-200 border border-purple-300/40">
+            <span class="w-1.5 h-1.5 rounded-full bg-purple-300"></span>
+            v1.0 · Updated 8 Dec 2026
+          </span>
+        </div>
+        <p class="text-xs text-slate-300">This tool is for informational purposes only and does not constitute formal legal advice. Please seek legal counsel before relying on the results of this tool.</p>
+      </div>
+
+      <!-- Top Controls: README, Step Back, Reset -->
+      <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+        <button onclick="toggleReadme(true)"
+          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 hover:bg-indigo-500 text-white shadow-xs transition">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          README &amp; Assumptions
+        </button>
+
+        <button id="btn-undo" onclick="undoStep()" disabled
+          class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium bg-slate-800 text-slate-200 border border-slate-700 hover:bg-slate-700 disabled:opacity-40 disabled:cursor-not-allowed transition">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 15L3 9m0 0l6-6M3 9h12a6 6 0 010 12h-3"/></svg>
+          Back
+        </button>
+
+        <button onclick="resetSession()"
+          class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium bg-slate-800 text-slate-200 border border-slate-700 hover:bg-rose-950/60 hover:border-rose-700/60 hover:text-rose-200 transition">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+          Reset
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile View Switcher -->
+    <div class="lg:hidden flex border-t border-slate-800 bg-slate-900 px-3 py-1.5 gap-1.5">
+      <button id="mob-tab-chat" onclick="setMobileView('chat')" class="flex-1 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white">
+        Chat Tool
+      </button>
+      <button id="mob-tab-workspace" onclick="setMobileView('workspace')" class="flex-1 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:bg-slate-800">
+        Tree, Guidance &amp; Summary
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Split-Screen Workspace -->
+  <main class="max-w-[1600px] mx-auto grid grid-cols-1 lg:grid-cols-12 min-h-[calc(100vh-66px)]">
+
+    <!-- LEFT PANE: Interactive Scoping Chat -->
+    <section id="panel-chat" class="lg:col-span-5 xl:col-span-5 bg-white border-r border-slate-200 flex flex-col h-[calc(100vh-106px)] lg:h-[calc(100vh-66px)] no-print">
+      <div class="px-4 py-3 border-b border-slate-200 bg-slate-50/80 flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+          <span class="text-xs font-semibold text-slate-700 uppercase tracking-wider">Scoping Interview</span>
+        </div>
+        <span id="progress-badge" class="px-2.5 py-0.5 rounded-md bg-slate-200/70 text-slate-700 text-xs font-medium">Step 1 · Role</span>
+      </div>
+
+      <!-- Chat Messages -->
+      <div id="chat-messages" class="flex-1 overflow-y-auto p-4 space-y-4 bg-slate-50/40"></div>
+
+      <!-- Quick Replies + Text Input -->
+      <div class="p-3.5 border-t border-slate-200 bg-white space-y-2.5">
+        <div id="quick-replies" class="flex flex-wrap gap-2"></div>
+
+        <form onsubmit="handleTextSubmit(event)" class="flex items-center gap-2">
+          <input id="chat-input" type="text" placeholder="Type a reply or describe facts..."
+            class="flex-1 text-sm rounded-xl border border-slate-300 px-3.5 py-2.5 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 bg-slate-50 focus:bg-white transition" />
+          <button type="submit"
+            class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-medium shadow-xs transition flex items-center gap-1.5">
+            <span>Send</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 12L3.269 3.126A59.768 59.768 0 0121.485 12 59.77 59.77 0 013.27 20.876L5.999 12zm0 0h7.5"/></svg>
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- RIGHT PANE: Live Decision Tree, Guidance Examples & 1-Page Summary -->
+    <section id="panel-workspace" class="hidden lg:flex lg:col-span-7 xl:col-span-7 flex-col bg-slate-50 h-[calc(100vh-106px)] lg:h-[calc(100vh-66px)]">
+      <!-- Tabs & Counters -->
+      <div class="px-4 sm:px-6 pt-3 border-b border-slate-200 bg-white flex flex-wrap items-center justify-between gap-2 no-print">
+        <div class="flex items-center gap-1 sm:gap-2">
+          <button id="tab-btn-tree" onclick="switchTab('tree')"
+            class="px-3.5 py-2.5 text-xs sm:text-sm font-semibold border-b-2 border-indigo-600 text-indigo-600 transition">
+            Live Decision Tree
+          </button>
+          <button id="tab-btn-guidance" onclick="switchTab('guidance')"
+            class="px-3.5 py-2.5 text-xs sm:text-sm font-medium border-b-2 border-transparent text-slate-600 hover:text-slate-900 transition flex items-center gap-1.5">
+            <span>Guidance Examples</span>
+            <span class="px-1.5 py-0.5 text-[11px] rounded-full bg-slate-100 text-slate-600">C(2026) 7702</span>
+          </button>
+          <button id="tab-btn-summary" onclick="switchTab('summary')"
+            class="px-3.5 py-2.5 text-xs sm:text-sm font-medium border-b-2 border-transparent text-slate-600 hover:text-slate-900 transition flex items-center gap-1.5">
+            <span>1-Page Summary &amp; Audit Log</span>
+            <span id="summary-badge" class="px-1.5 py-0.5 text-[11px] rounded-full bg-indigo-100 text-indigo-700 font-semibold">0</span>
+          </button>
+        </div>
+
+        <div class="flex items-center gap-2 pb-2 sm:pb-0 text-xs">
+          <span id="counter-obligations" class="px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200 font-medium">
+            0 Obligations
+          </span>
+          <span id="counter-escalations" class="px-2.5 py-1 rounded-full bg-amber-50 text-amber-800 border border-amber-200 font-medium">
+            0 Escalations
+          </span>
+        </div>
+      </div>
+
+      <!-- TAB 1: LIVE DECISION TREE -->
+      <div id="tab-tree" class="flex-1 overflow-y-auto p-4 sm:p-6 space-y-5">
+        <div class="bg-white rounded-2xl border border-slate-200 p-3.5 flex flex-wrap items-center justify-between gap-3">
+          <div class="text-xs font-medium text-slate-600">
+            Click any flowchart node below to inspect its statutory rule, <span class="font-semibold text-amber-700">Judgment Call</span> boundary, and Commission Guidelines examples.
+          </div>
+          <div class="flex flex-wrap items-center gap-2 text-[11px] font-medium">
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-300">
+              <span class="w-2 h-2 rounded-full bg-indigo-600"></span> Active Path
+            </span>
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
+              <span class="w-2 h-2 rounded-full bg-emerald-500"></span> Completed / Exempt
+            </span>
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-rose-50 text-rose-700 border border-rose-200">
+              <span class="w-2 h-2 rounded-full bg-rose-500"></span> Obligation
+            </span>
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-50 text-amber-800 border border-amber-300">
+              <span class="w-2 h-2 rounded-full bg-amber-500"></span> Legal Escalation
+            </span>
+          </div>
+        </div>
+
+        <div id="flowchart-container" class="space-y-4"></div>
+        <div id="node-inspector" class="bg-white rounded-2xl border border-slate-200 p-5"></div>
+      </div>
+
+      <!-- TAB 2: GUIDANCE EXAMPLES -->
+      <div id="tab-guidance" class="hidden flex-1 overflow-y-auto p-4 sm:p-6 space-y-4">
+        <div class="bg-slate-900 text-white rounded-2xl p-5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="text-[11px] font-semibold uppercase tracking-wider text-indigo-300">Official Reference Bank</span>
+              <h2 class="text-lg font-bold mt-0.5">Commission Guidelines C(2026) 7702 final &amp; Code of Practice</h2>
+            </div>
+            <span class="text-xs bg-slate-800 text-slate-300 px-3 py-1.5 rounded-xl border border-slate-700">
+              C(2026) 7702 final · 5 Nov 2026
+            </span>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-300 mt-2 leading-relaxed">
+            Compare product facts against these statutory criteria and official Commission examples whenever a <span class="text-amber-300 font-semibold">Judgment Call</span> arises. If facts are borderline or combine informative and creative purposes, route to <span class="text-amber-300 font-semibold">Legal Escalation</span>.
+          </p>
+          <div class="mt-3">
+            <input id="guidance-search" type="text" oninput="filterGuidanceCards(this.value)" placeholder="Filter guidance examples by keyword (e.g. avatar, code, deep fake, satire, diet, 200 tokens, editorial)..."
+              class="w-full text-xs sm:text-sm rounded-xl bg-slate-800 border border-slate-700 text-white placeholder-slate-400 px-3.5 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-400" />
+          </div>
+        </div>
+
+        <div id="guidance-cards" class="space-y-3"></div>
+      </div>
+
+      <!-- TAB 3: 1-PAGE SUMMARY & AUDIT LOG -->
+      <div id="tab-summary" class="hidden flex-1 overflow-y-auto p-4 sm:p-6">
+        <div class="max-w-4xl mx-auto space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3 bg-white p-3.5 rounded-2xl border border-slate-200 no-print">
+            <div>
+              <h2 class="text-sm font-semibold text-slate-800">1-Page Scoping Summary &amp; Audit Log</h2>
+              <p class="text-xs text-slate-500">Updates automatically with every answer, judgment call, and legal escalation.</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <button onclick="copySummaryToClipboard()"
+                class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-800 transition">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+                Copy Summary
+              </button>
+              <button onclick="window.print()"
+                class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-indigo-600 hover:bg-indigo-700 text-white transition">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+                Print / Save PDF
+              </button>
+            </div>
+          </div>
+
+          <div id="printable-summary" class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 space-y-6"></div>
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <script>
+    // =========================================================================
+    // 1. GUIDANCE REFERENCE BANK (Commission Guidelines C(2026) 7702 final)
+    // =========================================================================
+    const GUIDANCE_SECTIONS = [
+      {
+        id: "para45",
+        badge: "Art. 50(1), EU AI Act · Guidelines, para. 45",
+        title: "Obviousness of Interactive AI Systems (Foreseeable Audience Standard)",
+        summary: "Provider disclosure under Art. 50(1), EU AI Act is excused only if the artificial nature of the interaction is obvious to a reasonably well-informed, observant, and circumspect person in the foreseeable audience (accounting for children, elderly, persons with disabilities, or lower AI literacy).",
+        inScopeTitle: "Examples Where Obviousness DOES NOT Apply (Notice REQUIRED)",
+        inScope: [
+          "AI-powered robotic companion pet looking highly similar to its natural equivalent and mimicking human-pet interaction, creating ambiguity over whether it is an AI system.",
+          "AI systems in immersive environments (e.g., VR/AR) using realistic avatars or human-like voices where users—especially children, elderly, or persons with disabilities—cannot easily distinguish human vs. AI interaction.",
+          "AI chatbots embedded in online platforms or helpdesks where users directly interact and receive AI outputs (replies/content) they may perceive as human-generated."
+        ],
+        outScopeTitle: "Examples Where Obviousness APPLIES (Art. 50(1), EU AI Act Notice Excused)",
+        outScope: [
+          "AI-powered code assistance and code review chatbots available only to professional developers who, by expertise and context, have no reasonable expectation of interacting with a human.",
+          "Internal employee-facing assistant for properly trained, AI-literate staff aware they are using AI for internal organisational purposes (HR, legal, procurement, compliance, or IT support).",
+          "Interactive AI systems intended only for properly trained health professionals to support medical diagnosis and suggest treatments.",
+          "Ambient-AI embedded in home appliances with functionality constrained to home appliance assistance and operation.",
+          "Interactions with AI-enabled Non-Playable Characters (NPCs) in a single-player video game where the game makes clear no other natural person can participate/interact and AI nature is obvious to all users (including vulnerable persons)."
+        ],
+        note: "For vulnerable groups, companions, or prolonged interactions, periodic reminders during interaction may also be necessary (Guidelines, para. 40)."
+      },
+      {
+        id: "paras37_38",
+        badge: "Art. 50(1) & Art. 50(5), EU AI Act · Guidelines, paras. 37–38",
+        title: "How to Inform: Valid Formats vs. Insufficient-Alone Techniques",
+        summary: "Disclosures must be clear, distinguishable, accessible, and provided at the latest at the time of first interaction or exposure.",
+        inScopeTitle: "Recommended Disclosure Formats (Guidelines, para. 37)",
+        inScope: [
+          "UI Text: Prominent plain-language label/banner (e.g., 'You are interacting with an AI system') and/or first-turn greeting; optionally persistent badge near input/output; simplified/child-friendly wording where relevant.",
+          "Auditory: Explicit spoken notice at the start of a voice/telephony call (e.g., 'This is an AI-powered assistant'), plus reminders in long sessions, interruptions, or role changes; audio tones/cues alone are insufficient.",
+          "Visual / Graphical: Persistent icons, watermarks, coloured frames, or recognisable EU AI symbols complementing text.",
+          "Multi-modal: Combining text, visual, and audio cues for maximum clarity and accessibility."
+        ],
+        outScopeTitle: "Insufficient on Their Own (Guidelines, para. 38 — Do NOT Rely Solely on These)",
+        outScope: [
+          "Disclosures buried solely in Terms & Conditions, separate URLs, or technical documentation.",
+          "Hidden machine-readable marks (metadata/watermarks) not perceivable by the person at interaction.",
+          "Ambiguous labels (e.g., generic 'assistant') or misleading human-like names/personas.",
+          "Vague site-wide notices (e.g., 'Services on this website use AI') on multi-service websites.",
+          "Bare technology statements (e.g., 'this system uses LLMs') without explaining artificial origin/function."
+        ],
+        note: "Disclosures must be perceivable by the user at the moment of first interaction without requiring extra clicks."
+      },
+      {
+        id: "art50_2_media",
+        badge: "Art. 50(2), EU AI Act · Image, Video & Audio · Guidelines, paras. 68, 87, 90–92",
+        title: "Synthetic Image, Video & Audio: Marking, Detection & Carve-Outs",
+        summary: "Providers generating or manipulating synthetic image, video, or audio must apply machine-readable marking and provide an effective, interoperable, robust, and reliable detection mechanism—unless an outside-scope or minor-edit carve-out applies.",
+        inScopeTitle: "In-Scope Image / Video / Audio Manipulations (Guidelines, para. 92)",
+        inScope: [
+          "Fully synthetic AI-generated images, videos, speech, or music.",
+          "Object or person insertion, removal, or replacement in images/video.",
+          "Face swaps or major facial, body, or skin modifications.",
+          "Voice cloning, synthetic speech generation, or fabricated realistic audio/video events.",
+          "Marking standard (Code of Practice, Section 1): Multi-layered digitally signed metadata plus imperceptible watermark for disseminable media (single layer only for closed physical products)."
+        ],
+        outScopeTitle: "Outside Scope or Exempt Standard/Minor Media Edits (Guidelines, paras. 68, 87, 90–92)",
+        outScope: [
+          "Outside scope: Pure sensor/camera observation or recording without synthetic generation/manipulation, closed-loop B2B/industrial media outputs meeting all 3 cumulative conditions, or unrecorded/undisseminated real-time ephemeral outputs with notice.",
+          "Exempt assistive standard editing / non-substantial media edits (Guidelines, para. 92): Format conversion/compression, noise reduction, minor cropping/colour/light/sharpening, dust/red-eye removal, blurring/obscuring faces or backgrounds for privacy, minor rescaling/stabilisation/playback tweaks."
+        ],
+        note: "Any borderline closed-loop B2B or substantial manipulation question should be routed to Legal Escalation."
+      },
+      {
+        id: "art50_2_text",
+        badge: "Art. 50(2), EU AI Act · Text · Guidelines, paras. 68, 90–92",
+        title: "Synthetic Text: Marking, Detection & Carve-Outs",
+        summary: "Providers generating or manipulating synthetic text must apply machine-readable marking and provide an accessible detection mechanism—unless code/M2M/closed-loop, short-text, or standard assistive editing carve-outs apply.",
+        inScopeTitle: "In-Scope Text Generation & Semantic Manipulations (Guidelines, para. 92)",
+        inScope: [
+          "Substantial AI-generated prose, articles, reports, emails, or creative writing.",
+          "AI summaries or rewrites changing the meaning, style, or structure of source text.",
+          "Marking standard (Code of Practice, Section 1): Signed metadata for containerised text (PDF, DOCX, HTML) and single-layer imperceptible watermark for free-form text exceeding 200 tokens."
+        ],
+        outScopeTitle: "Outside Scope or Exempt Standard/Minor Text Edits (Guidelines, paras. 68, 90–92)",
+        outScope: [
+          "Outside scope: Source code, SDKs/SQL/YAML/JSON/APIs/schemas, machine-to-machine or agent-to-agent non-human outputs, single words or short UI labels/alt-text, pure data ranking/extraction without summarisation, closed-loop internal/B2B outputs, and free-form text under 200 tokens (Code of Practice exception).",
+          "Exempt assistive standard editing / non-substantial text edits (Guidelines, para. 92): Grammar/spellcheck, minor stylistic polishing not changing substance/meaning/style/message, AI translation, and accessibility AAC/CNV transforms not changing semantics."
+        ],
+        note: "Deployer publication of AI-generated text on matters of public interest is assessed separately under Art. 50(4), EU AI Act (Guidelines, para. 131)."
+      },
+      {
+        id: "deepfake_116",
+        badge: "Art. 3(60) & Art. 50(4), EU AI Act · Guidelines, paras. 113–116",
+        title: "Deep Fakes: 4 Cumulative Criteria & Para. 116 Minor Edits",
+        summary: "All FOUR cumulative criteria under Art. 3(60), EU AI Act must be met: (1) appreciable resemblance, (2) existing or realistic subject (excluding fantasy/physics-defying creations), (3) persons, objects, places, entities, or events, and (4) false appearance of authenticity or truthfulness to the foreseeable audience.",
+        inScopeTitle: "Deep Fake Examples (All 4 Criteria Met)",
+        inScope: [
+          "AI-manipulated photo of real footballers appearing together at a stadium.",
+          "Cloned voice of newspaper podcast hosts or guests.",
+          "Realistic synthetic video of a politician or celebrity influencer, or a realistic synthetic CEO avatar video.",
+          "Misleading AI advertising/product image making a product appear unlike reality.",
+          "Guidelines, para. 116 warning: Substantial AI-powered editing of background details of journalistic images beyond standard technical/editorial practices can negatively affect perception of authenticity/truthfulness."
+        ],
+        outScopeTitle: "Non-Deep-Fake & Para. 116 Minor/Insignificant Manipulation Examples",
+        outScope: [
+          "Guidelines, para. 116 minor edits: Editing background details (e.g., removing a passerby), lighting adjustments, adapting audio parameters, colour correction, noise reduction/removal, improving accessibility or file compression.",
+          "Guidelines, para. 116 cosmetic/commercial enhancements: Colour correction, background extensions/replacements for clearly aesthetic reasons, arranging existing products, or image rescaling in ads/packaging with minor impact on authenticity/truthfulness perception.",
+          "Adjacent non-deep-fakes: Sphinx flying over Eiffel Tower; mice arguing over cheese in an ad; cartoon of historical event; glacier-retreat animation behind a presenter; fictional game worlds; real actors in front of AI background."
+        ],
+        note: "When a deep fake is borderline on any of the 4 criteria or Guidelines, para. 116, escalate to legal counsel."
+      },
+      {
+        id: "para124",
+        badge: "Art. 50(4), EU AI Act · Guidelines, paras. 119–124",
+        title: "Artistic, Creative, Satirical & Fictional Limitation + Third-Party Safeguards",
+        summary: "Where deep fake content forms part of an evidently artistic, creative, satirical, fictional, or analogous work or programme, transparency obligations are limited to disclosure of the existence of such generated/manipulated content in an appropriate manner that does not hamper the display or enjoyment of the work.",
+        inScopeTitle: "When Attenuated Disclosure Applies & Mandatory Safeguards (Guidelines, para. 124)",
+        inScope: [
+          "Applies only to evidently artistic, creative, satirical, fictional, or analogous works/programmes (e.g., films, satire, theatre, music videos, fictional games).",
+          "Mandatory Guidelines, para. 124 safeguard: Deployers must still safeguard the rights and freedoms of third parties—specifically personal data protection (GDPR) and intellectual property rights (also see Code of Practice, Section 2)."
+        ],
+        outScopeTitle: "When Standard Full Disclosure Still Applies",
+        outScope: [
+          "Purely commercial advertising, teleshopping, or persuasive promotional content.",
+          "Mixed informative and creative/satirical works: If a work combines informative and creative elements, the informative character prevails and standard deep fake disclosure applies (route to Legal Escalation)."
+        ],
+        note: "Even where the artistic limitation applies, disclosure cannot be omitted altogether—it must remain clear, accessible, and non-disruptive."
+      },
+      {
+        id: "para131",
+        badge: "Art. 50(4), EU AI Act · Guidelines, paras. 131 & 133–138 (Section 6.2.3)",
+        title: "Published Text on Matters of Public Interest & Editorial Review Exception",
+        summary: "Requires three cumulative elements: (1) published text accessible to an indeterminate number of potential readers, (2) purpose of informing the public (communicating knowledge, opinions, or facts), and (3) matters of public interest relevant to society at large.",
+        inScopeTitle: "Guidelines, para. 131 In-Scope Examples (Must Disclose Unless Editorial Review Exception Met)",
+        inScope: [
+          "AI-generated summary of a human-authored newspaper article on a recent town council decision.",
+          "AI-manipulated parts of a lifestyle-website article comparing effects of diets on a disease in middle-aged women.",
+          "AI-manipulated corporate reports on a listed company's website containing investor information.",
+          "AI-generated message on a meteorological institute's social media profile warning citizens of stormy weather and precautions."
+        ],
+        outScopeTitle: "Guidelines, para. 131 Out-of-Scope Examples & Section 6.2.3 Editorial Review Carve-Out",
+        outScope: [
+          "Out of scope (Guidelines, para. 131): AI-generated fantasy novels.",
+          "Out of scope (Guidelines, para. 131): AI-manipulated text in a company ad or product descriptions (not including claims on e.g. health, consumer safety, or sustainability).",
+          "Out of scope (Guidelines, para. 131): News summary generated by a chatbot available only to the user who prompted it.",
+          "Out of scope (Guidelines, para. 131): AI-manipulated text by a consultant giving client advice on regulatory compliance measures.",
+          "Statutory Exception (Guidelines, Section 6.2.3, paras. 133–138): Exempt if content underwent substantive human review or editorial control AND a natural or legal person holds editorial responsibility—provided no substantive AI edits occurred after human sign-off."
+        ],
+        note: "Ensure clear disclosure whenever published public-interest AI text is not covered by the editorial review exception."
+      }
+    ];
+
+    // =========================================================================
+    // 2. DECISION TREE NODE METADATA (For Live Visual Flowchart & Inspector)
+    // =========================================================================
+    const TREE_NODES = {
+      ROLE: {
+        id: "ROLE",
+        code: "Step 1 · Arts. 3(3)–(4), EU AI Act",
+        title: "Company Role Selection",
+        judgment: false,
+        guidanceRef: null,
+        summary: "Determines whether Provider duties (Arts. 50(1)–(2), EU AI Act), Deployer duties (Arts. 50(3)–(4), EU AI Act), or both apply simultaneously.",
+        details: "Assumes commercial/professional entity, confirmed Art. 3(1), EU AI Act AI system, and confirmed Art. 2(1), EU AI Act EU nexus."
+      },
+      P1_INTERACT: {
+        id: "P1_INTERACT",
+        code: "P1 · Art. 50(1), EU AI Act",
+        title: "Direct Interaction with Individuals",
+        judgment: true,
+        guidanceRef: "para45",
+        summary: "Checks whether the AI system is intended to interact directly with natural persons.",
+        details: "Covers chatbots, voice assistants, AI agents, hotlines, humanoid robots, and VR avatars. Excludes non-interactive tools like spam filters, search/ranking, or backend decision support."
+      },
+      P1_OBVIOUS: {
+        id: "P1_OBVIOUS",
+        code: "P1a · Art. 50(1), EU AI Act · Guidelines, paras. 37–38 & 45",
+        title: "Obviousness & How to Inform",
+        judgment: true,
+        guidanceRef: "para45",
+        summary: "Assesses whether AI nature is obvious to the foreseeable audience (including children, elderly, or lower-literacy users), or whether Art. 50(1), EU AI Act disclosure applies.",
+        details: "Helpdesk chatbots, VR avatars, and robotic pets are generally not obvious (Guidelines, para. 45). Disclosures cannot rely solely on T&Cs, hidden metadata, generic 'assistant' labels, or site-wide notices (Guidelines, para. 38)."
+      },
+      P2_SYNTHETIC: {
+        id: "P2_SYNTHETIC",
+        code: "P2 · Art. 50(2), EU AI Act",
+        title: "Synthetic Content Generation / Manipulation",
+        judgment: false,
+        guidanceRef: null,
+        summary: "Checks whether the Provider's AI system generates or manipulates synthetic audio, image, video, or text, and splits into separate Media and Text sub-trees.",
+        details: "Image/video/audio outputs and text outputs have distinct technical marking rules and carve-outs under Guidelines, paras. 68, 87, 90–92 and Code of Practice, Section 1."
+      },
+      P2_MEDIA: {
+        id: "P2_MEDIA",
+        code: "P2a · Art. 50(2), EU AI Act (Media) · Guidelines, para. 92",
+        title: "Image, Video or Audio Marking & Carve-Outs",
+        judgment: true,
+        guidanceRef: "art50_2_media",
+        summary: "Evaluates outside-scope/closed-loop/ephemeral carve-outs and Guidelines, para. 92 minor media edits vs. synthetic media or face/voice/object swaps.",
+        details: "In-scope image/video/audio requires multi-layered digitally signed metadata plus an imperceptible watermark for disseminable media, plus an accessible detection mechanism."
+      },
+      P2_TEXT: {
+        id: "P2_TEXT",
+        code: "P2b · Art. 50(2), EU AI Act (Text) · Guidelines, para. 92",
+        title: "Text Marking & Carve-Outs",
+        judgment: true,
+        guidanceRef: "art50_2_text",
+        summary: "Evaluates code/API/M2M, closed-loop B2B, <200-token short text, and Guidelines, para. 92 minor text edits vs. substantive AI text generation, summaries, or semantic rewrites.",
+        details: "In-scope text requires signed metadata for containerised documents (PDF/DOCX/HTML) and imperceptible watermarking for free-form text over 200 tokens, plus an accessible detection mechanism."
+      },
+      D1_EMOTION: {
+        id: "D1_EMOTION",
+        code: "D1 · Art. 50(3) & Art. 5, EU AI Act",
+        title: "Emotion Recognition / Biometric Categorisation",
+        judgment: true,
+        guidanceRef: null,
+        summary: "Checks if the deployer uses an emotion recognition or biometric categorisation system, and screens for Art. 5, EU AI Act prohibitions.",
+        details: "Must inform exposed natural persons clearly, distinguishably, and accessibly at or before first exposure. Workplace or educational emotion inference triggers an immediate Art. 5, EU AI Act legal escalation."
+      },
+      D2_MODALITY: {
+        id: "D2_MODALITY",
+        code: "D2 · Art. 50(4), EU AI Act",
+        title: "Deployer Content Generation / Manipulation",
+        judgment: false,
+        guidanceRef: null,
+        summary: "Routes deployer synthetic outputs into Audio/Image/Video (Deep Fakes) or Published Text on Matters of Public Interest.",
+        details: "Both sub-branches apply if the organisation generates or manipulates both synthetic media and published text."
+      },
+      D2_DEEPFAKE: {
+        id: "D2_DEEPFAKE",
+        code: "D2a · Art. 3(60) & Art. 50(4), EU AI Act · Guidelines, paras. 113–116",
+        title: "Deep Fake (4 Criteria) & Para. 116 Minor Edits",
+        judgment: true,
+        guidanceRef: "deepfake_116",
+        summary: "Evaluates the 4 cumulative deep fake criteria (resemblance, existing/realistic subject, target category, false appearance of authenticity) and Guidelines, para. 116 minor edits.",
+        details: "Fantasy/unrealistic creations and minor lighting/colour/background/compression tweaks are not deep fakes—except substantial AI background edits to journalistic images (Guidelines, para. 116)."
+      },
+      D2_ARTISTIC: {
+        id: "D2_ARTISTIC",
+        code: "D2b · Art. 50(4), EU AI Act · Guidelines, paras. 119–124",
+        title: "Artistic / Creative / Satirical Limitation",
+        judgment: true,
+        guidanceRef: "para124",
+        summary: "Checks if a deep fake is part of an evidently artistic, creative, satirical, fictional, or analogous work/programme, and verifies third-party GDPR/IP/personality rights safeguards.",
+        details: "If mixed informative and creative, the informative character prevails (standard disclosure + legal escalation). Even for purely artistic works, non-hampering disclosure and third-party rights safeguards (Guidelines, para. 124) are mandatory."
+      },
+      D3_PUBLIC_TEXT: {
+        id: "D3_PUBLIC_TEXT",
+        code: "D3 · Art. 50(4), EU AI Act · Guidelines, para. 131",
+        title: "Published Text on Matters of Public Interest",
+        judgment: true,
+        guidanceRef: "para131",
+        summary: "Checks if text is published to an indeterminate public to inform on matters of public interest (Guidelines, para. 131 examples).",
+        details: "Includes news/council summaries, health/diet articles, listed company investor reports, and public weather warnings. Excludes fantasy fiction, standard product ads without safety/health claims, private chatbot replies, and client advice."
+      },
+      D3_EDITORIAL: {
+        id: "D3_EDITORIAL",
+        code: "D3a · Art. 50(4), EU AI Act · Guidelines, paras. 133–138 (Section 6.2.3)",
+        title: "Human Review, Editorial Responsibility & Post-Edits",
+        judgment: true,
+        guidanceRef: "para131",
+        summary: "Checks whether substantive human review/editorial control occurred with identifiable editorial responsibility and no substantive post-review AI edits.",
+        details: "Mere spellchecking or AI-only review does not qualify. Any substantive AI edit made after human sign-off voids the exemption."
+      }
+    };
+
+    // =========================================================================
+    // 3. APPLICATION STATE & HISTORY
+    // =========================================================================
+    function createInitialState() {
+      return {
+        systemName: "Client AI System",
+        isProvider: null,
+        isDeployer: null,
+
+        // Provider Art. 50(1)
+        p1Direct: null,
+        p1Obvious: null,
+        p1Borderline: false,
+
+        // Provider Art. 50(2) — Split into separate Image/Video/Audio and Text sub-trees
+        p2Synthetic: null,
+        p2HasMedia: null,
+        p2HasText: null,
+        p2MediaExemptOrOutside: null,
+        p2MediaBorderline: false,
+        p2TextExemptOrOutside: null,
+        p2TextBorderline: false,
+
+        // Deployer Art. 50(3)
+        d1EmotionBio: null,
+        d1Art5Risk: false,
+
+        // Deployer Art. 50(4) Modality & Deep Fakes
+        d2HasMedia: null,
+        d2HasText: null,
+        d2IsDeepfake: null,
+        d2DeepfakeBorderline: false,
+        d2Artistic: null,
+        d2ArtisticMixedOrRightsRisk: false,
+
+        // Deployer Art. 50(4) Public Interest Text
+        d3PublicText: null,
+        d3PublicTextBorderline: false,
+        d3EditorialReview: null,
+        d3ReviewPostEditRisk: false,
+
+        // UI & Chat History
+        messages: [],
+        historyStack: [],
+        selectedNodeId: "ROLE",
+        activeTab: "tree"
+      };
+    }
+
+    let state = createInitialState();
+
+    // =========================================================================
+    // 4. QUESTION STEPPER ENGINE
+    // =========================================================================
+    function getNextStep(s) {
+      // Step 1: Role
+      if (s.isProvider === null || s.isDeployer === null) {
+        return {
+          stepKey: "ROLE",
+          nodeId: "ROLE",
+          progressLabel: "Step 1 · Role",
+          refs: ["Arts. 3(3)–(4), EU AI Act"],
+          guidanceRef: null,
+          text: "Are you acting as a Provider, a Deployer, or both for this AI system?",
+          options: [
+            { label: "Provider", value: "provider", style: "primary" },
+            { label: "Deployer", value: "deployer", style: "primary" },
+            { label: "Both", value: "both", style: "indigo" },
+            { label: "Borderline / Needs Legal Escalation", value: "borderline", style: "amber" }
+          ]
+        };
+      }
+
+      // ---------------- PROVIDER BRANCH ----------------
+      if (s.isProvider) {
+        if (s.p1Direct === null) {
+          return {
+            stepKey: "P1_DIRECT",
+            nodeId: "P1_INTERACT",
+            progressLabel: "Provider · Art. 50(1), EU AI Act",
+            refs: ["Art. 50(1), EU AI Act", "Guidelines, para. 45"],
+            guidanceRef: "para45",
+            text: "Does the AI system interact directly with natural persons (such as a chatbot, voice assistant, AI agent, hotline, or VR avatar), rather than operating only as a backend or non-interactive tool?",
+            options: [
+              { label: "Yes — Direct human interaction", value: "yes", style: "primary" },
+              { label: "No — Non-interactive / backend", value: "no", style: "secondary" },
+              { label: "Borderline / Needs Legal Escalation", value: "borderline", style: "amber" }
+            ]
+          };
+        }
+
+        if (s.p1Direct === true && s.p1Obvious === null) {
+          return {
+            stepKey: "P1_OBVIOUS",
+            nodeId: "P1_OBVIOUS",
+            progressLabel: "Provider · Guidelines, para. 45",
+            refs: ["Art. 50(1), EU AI Act", "Guidelines, para. 45", "Art. 50(5), EU AI Act"],
+            guidanceRef: "para45",
+            text: "Is the artificial nature of the interaction obvious to a reasonably well-informed, observant, and circumspect person in the foreseeable audience?",
+            examples: [
+              "Obvious (notice not required): Developer-only code assistant, trained internal staff tool, single-player game NPC.",
+              "Not obvious (notice required): Online helpdesk or platform chatbot, realistic VR avatar, robotic companion pet."
+            ],
+            options: [
+              { label: "No (Notice Required)", value: "no", style: "primary" },
+              { label: "Yes (Obvious)", value: "yes", style: "secondary" },
+              { label: "Borderline / Needs Legal Escalation", value: "borderline", style: "amber" }
+            ]
+          };
+        }
+
+        if (s.p2Synthetic === null) {
+          return {
+            stepKey: "P2_SYNTHETIC",
+            nodeId: "P2_SYNTHETIC",
+            progressLabel: "Provider · Art. 50(2), EU AI Act",
+            refs: ["Art. 50(2), EU AI Act"],
+            guidanceRef: "art50_2_media",
+            text: "Does the AI system generate or manipulate synthetic audio, image, video, or text?",
+            options: [
+              { label: "Yes", value: "yes", style: "primary" },
+              { label: "No", value: "no", style: "secondary" },
+              { label: "Borderline / Needs Legal Escalation", value: "borderline", style: "amber" }
+            ]
+          };
+        }
+
+        if (s.p2Synthetic === true && (s.p2HasMedia === null || s.p2HasText === null)) {
+          return {
+            stepKey: "P2_MODALITY",
+            nodeId: "P2_SYNTHETIC",
+            progressLabel: "Provider · Art. 50(2), EU AI Act Modality",
+            refs: ["Art. 50(2), EU AI Act", "Art. 50(5), EU AI Act"],
+            guidanceRef: "art50_2_media",
+            text: "Which synthetic modality does the AI system generate or manipulate? Image, video, or audio and text follow two separate sub-trees.",
+            options: [
+              { label: "Image, video, or audio", value: "media", style: "primary" },
+              { label: "Text", value: "text", style: "primary" },
+              { label: "Both", value: "both", style: "indigo" },
+              { label: "Borderline / Needs Legal Escalation", value: "borderline", style: "amber" }
+            ]
+          };
+        }
+
+        // Provider Sub-Tree A: Image, Video, or Audio
+        if (s.p2Synthetic === true && s.p2HasMedia === true && s.p2MediaExemptOrOutside === null) {
+          return {
+            stepKey: "P2_MEDIA_EXEMPT",
+            nodeId: "P2_MEDIA",
+            progressLabel: "Provider · Art. 50(2), EU AI Act (Media)",
+            refs: ["Art. 50(2), EU AI Act", "Art. 50(5), EU AI Act"],
+            guidanceRef: "art50_2_media",
+            text: "For image, video, or audio outputs: Does the activity fall outside scope or within a standard or minor editing exemption?",
+            examples: [
+              "Outside scope / minor edit: Closed-loop B2B industrial output, unrecorded ephemeral output with notice, or minor edits (format conversion, noise reduction, minor cropping/colour/light/sharpening, privacy blurring).",
+              "In scope (mark and detect): Synthetic media generation, object/person insertion or removal, face swaps, or voice cloning."
+            ],
+            options: [
+              { label: "In Scope (Mark & Detect)", value: "no", style: "primary" },
+              { label: "Outside Scope / Minor Edit", value: "yes", style: "secondary" },
+              { label: "Borderline / Needs Legal Escalation", value: "borderline", style: "amber" }
+            ]
+          };
+        }
+
+        // Provider Sub-Tree B: Text
+        if (s.p2Synthetic === true && s.p2HasText === true && s.p2TextExemptOrOutside === null) {
+          return {
+            stepKey: "P2_TEXT_EXEMPT",
+            nodeId: "P2_TEXT",
+            progressLabel: "Provider · Art. 50(2), EU AI Act (Text)",
+            refs: ["Art. 50(2), EU AI Act", "Art. 50(5), EU AI Act"],
+            guidanceRef: "art50_2_text",
+            text: "For text outputs: Does the activity fall outside scope or within a standard or minor editing exemption?",
+            examples: [
+              "Outside scope / minor edit: Source code/JSON/APIs, machine-to-machine outputs, short UI labels, closed-loop B2B text, free-form text under 200 tokens, or standard grammar/translation/non-substantial editing.",
+              "In scope (mark and detect): Substantive AI text generation, summaries, or rewrites changing meaning, style, or structure."
+            ],
+            options: [
+              { label: "In Scope (Mark & Detect)", value: "no", style: "primary" },
+              { label: "Outside Scope / Minor Edit", value: "yes", style: "secondary" },
+              { label: "Borderline / Needs Legal Escalation", value: "borderline", style: "amber" }
+            ]
+          };
+        }
+      }
+
+      // ---------------- DEPLOYER BRANCH ----------------
+      if (s.isDeployer) {
+        if (s.d1EmotionBio === null) {
+          return {
+            stepKey: "D1_EMOTION",
+            nodeId: "D1_EMOTION",
+            progressLabel: "Deployer · Art. 50(3), EU AI Act",
+            refs: ["Art. 50(3), EU AI Act", "Art. 50(5), EU AI Act"],
+            guidanceRef: "paras37_38",
+            text: "Do you deploy an emotion recognition or biometric categorisation system?",
+            options: [
+              { label: "No", value: "no", style: "primary" },
+              { label: "Yes (Notice Required)", value: "yes", style: "secondary" },
+              { label: "Borderline / Needs Legal Escalation", value: "art5_risk", style: "amber" }
+            ]
+          };
+        }
+
+        if (s.d2HasMedia === null || s.d2HasText === null) {
+          return {
+            stepKey: "D2_MODALITY",
+            nodeId: "D2_MODALITY",
+            progressLabel: "Deployer · Art. 50(4), EU AI Act",
+            refs: ["Art. 50(4), EU AI Act", "Art. 50(5), EU AI Act"],
+            guidanceRef: "deepfake_116",
+            text: "Does your organisation generate or manipulate image, audio, video, or published text?",
+            options: [
+              { label: "Image, Video, or Audio", value: "media", style: "primary" },
+              { label: "Published Text", value: "text", style: "primary" },
+              { label: "Both Media and Text", value: "both", style: "indigo" },
+              { label: "Neither", value: "neither", style: "secondary" },
+              { label: "Borderline / Needs Legal Escalation", value: "borderline", style: "amber" }
+            ]
+          };
+        }
+
+        // Deep Fake sub-branch
+        if (s.d2HasMedia === true) {
+          if (s.d2IsDeepfake === null) {
+            return {
+              stepKey: "D2_DEEPFAKE",
+              nodeId: "D2_DEEPFAKE",
+              progressLabel: "Deployer · Art. 3(60), EU AI Act",
+              refs: ["Art. 3(60), EU AI Act", "Art. 50(4), EU AI Act", "Art. 50(5), EU AI Act"],
+              guidanceRef: "deepfake_116",
+              text: "For the image, audio, or video content: Does it meet all 4 cumulative deep fake criteria?",
+              examples: [
+                "4 cumulative criteria: (1) appreciable resemblance, (2) existing or realistic subject (excluding fantasy/physics-defying creations), (3) person, object, place, entity, or event, and (4) false appearance of authenticity or truthfulness to the foreseeable audience.",
+                "Minor edits: Lighting, colour correction, removing a passerby, or compression tweaks—except substantial AI background edits to journalistic images."
+              ],
+              options: [
+                { label: "Yes — Deep Fake", value: "yes", style: "primary" },
+                { label: "Not a Deep Fake", value: "no", style: "secondary" },
+                { label: "Borderline / Needs Legal Escalation", value: "borderline", style: "amber" }
+              ]
+            };
+          }
+
+          if (s.d2IsDeepfake === true && s.d2Artistic === null) {
+            return {
+              stepKey: "D2_ARTISTIC",
+              nodeId: "D2_ARTISTIC",
+              progressLabel: "Deployer · Art. 50(4), EU AI Act",
+              refs: ["Art. 50(4), EU AI Act", "Art. 50(5), EU AI Act"],
+              guidanceRef: "para124",
+              text: "Is the deep fake part of an evidently artistic, creative, satirical, fictional, or analogous work or programme, with third-party rights safeguarded?",
+              examples: [
+                "Artistic / creative / satirical work: Films, satire, theatre, music videos, or fictional games where third-party GDPR, IP, and personality rights are safeguarded (non-hampering disclosure applies).",
+                "Not artistic: Commercial ads, teleshopping, or mixed informative/creative works where informative character prevails."
+              ],
+              options: [
+                { label: "Not Artistic (Standard Label)", value: "no", style: "primary" },
+                { label: "Clearly Artistic / Satirical", value: "yes", style: "secondary" },
+                { label: "Borderline / Needs Legal Escalation", value: "borderline", style: "amber" }
+              ]
+            };
+          }
+        }
+
+        // Public-interest published text sub-branch
+        if (s.d2HasText === true) {
+          if (s.d3PublicText === null) {
+            return {
+              stepKey: "D3_PUBLIC_TEXT",
+              nodeId: "D3_PUBLIC_TEXT",
+              progressLabel: "Deployer · Art. 50(4), EU AI Act",
+              refs: ["Art. 50(4), EU AI Act", "Art. 50(5), EU AI Act"],
+              guidanceRef: "para131",
+              text: "Is the text published to inform the public on matters of public interest?",
+              examples: [
+                "In scope: News or council summaries, health or diet articles, listed company investor reports, or public weather warnings.",
+                "Out of scope: Fantasy novels, standard product ads without health or safety claims, private chatbot replies, or client advice."
+              ],
+              options: [
+                { label: "Yes — Public-Interest Text", value: "yes", style: "primary" },
+                { label: "Not Public-Interest Text", value: "no", style: "secondary" },
+                { label: "Borderline / Needs Legal Escalation", value: "borderline", style: "amber" }
+              ]
+            };
+          }
+
+          if (s.d3PublicText === true && s.d3EditorialReview === null) {
+            return {
+              stepKey: "D3_EDITORIAL",
+              nodeId: "D3_EDITORIAL",
+              progressLabel: "Deployer · Art. 50(4), EU AI Act",
+              refs: ["Art. 50(4), EU AI Act", "Art. 50(5), EU AI Act"],
+              guidanceRef: "para131",
+              text: "Has the text undergone substantive human review or editorial control with identifiable editorial responsibility and no substantive post-review AI edits?",
+              options: [
+                { label: "No — Label Required", value: "no", style: "primary" },
+                { label: "Yes — Verified Review & Responsibility", value: "yes", style: "secondary" },
+                { label: "Borderline / Needs Legal Escalation", value: "borderline", style: "amber" }
+              ]
+            };
+          }
+        }
+      }
+
+      return null;
+    }
+
+    // =========================================================================
+    // 5. EVALUATION ENGINE (Obligations, Escalations, Node Statuses & Audit Log)
+    // =========================================================================
+    function evaluateState(s) {
+      const obligations = [];
+      const escalations = [];
+      const auditLog = [];
+      const nodeStatus = {};
+
+      Object.keys(TREE_NODES).forEach(function (k) {
+        nodeStatus[k] = "pending";
+      });
+
+      const currentStep = getNextStep(s);
+      const activeNodeId = currentStep ? currentStep.nodeId : null;
+
+      // Step 1: Role
+      if (s.isProvider === null && s.isDeployer === null) {
+        nodeStatus.ROLE = "active";
+        auditLog.push({
+          step: "Step 1",
+          citation: "Arts. 3(3)–(4), EU AI Act",
+          status: "PENDING",
+          text: "Awaiting selection of Provider, Deployer, or Both."
+        });
+      } else {
+        nodeStatus.ROLE = "pass";
+        const roles = [s.isProvider ? "Provider" : null, s.isDeployer ? "Deployer" : null].filter(Boolean);
+        auditLog.push({
+          step: "Step 1",
+          citation: "Arts. 3(3)–(4), EU AI Act",
+          status: "PASS",
+          text: "Company role(s) confirmed: " + roles.join(" & ") + "."
+        });
+      }
+
+      // ---------------- PROVIDER EVALUATION ----------------
+      if (s.isProvider) {
+        // P1: Direct Interaction
+        if (s.p1Direct === null) {
+          if (activeNodeId === "P1_INTERACT") nodeStatus.P1_INTERACT = "active";
+        } else if (s.p1Direct === false && !s.p1Borderline) {
+          nodeStatus.P1_INTERACT = "pass";
+          nodeStatus.P1_OBVIOUS = "pass";
+          auditLog.push({
+            step: "P1",
+            citation: "Art. 50(1), EU AI Act",
+            status: "EXEMPT",
+            text: "System does not interact directly with natural persons."
+          });
+        } else {
+          if (s.p1Borderline && s.p1Direct === false) {
+            nodeStatus.P1_INTERACT = "escalate";
+            escalations.push({
+              citation: "Art. 50(1), EU AI Act",
+              reason: "Direct human interaction boundary is borderline and routed to Legal Escalation."
+            });
+            auditLog.push({
+              step: "P1",
+              citation: "Art. 50(1), EU AI Act",
+              status: "ESCALATE",
+              text: "Direct interaction boundary flagged for Legal Escalation."
+            });
+          } else {
+            nodeStatus.P1_INTERACT = "pass";
+          }
+
+          if (s.p1Obvious === null) {
+            if (activeNodeId === "P1_OBVIOUS") nodeStatus.P1_OBVIOUS = "active";
+          } else if (s.p1Obvious === true && !s.p1Borderline) {
+            nodeStatus.P1_OBVIOUS = "pass";
+            auditLog.push({
+              step: "P1a",
+              citation: "Art. 50(1), EU AI Act · Guidelines, para. 45",
+              status: "EXEMPT",
+              text: "Art. 50(1), EU AI Act notice excused because artificial nature is obvious to the foreseeable audience (Guidelines, para. 45)."
+            });
+          } else {
+            if (s.p1Borderline) {
+              nodeStatus.P1_OBVIOUS = "escalate";
+              escalations.push({
+                citation: "Art. 50(1), EU AI Act · Guidelines, para. 45",
+                reason: "Obviousness to the foreseeable audience is borderline. Routed to Legal Escalation with precautionary disclosure."
+              });
+              auditLog.push({
+                step: "P1a",
+                citation: "Art. 50(1), EU AI Act · Guidelines, para. 45",
+                status: "ESCALATE",
+                text: "Borderline obviousness routed to Legal Escalation; precautionary Art. 50(1), EU AI Act disclosure triggered."
+              });
+            } else {
+              nodeStatus.P1_OBVIOUS = "obligation";
+              auditLog.push({
+                step: "P1a",
+                citation: "Art. 50(1) & Art. 50(5), EU AI Act",
+                status: "OBLIGATION",
+                text: "Direct-interaction disclosure required at or before first interaction."
+              });
+            }
+
+            obligations.push({
+              article: "Art. 50(1) & Art. 50(5), EU AI Act",
+              title: "Disclose Direct AI Interaction at or Before First Turn",
+              requirement: "Inform individuals clearly, distinguishably, and accessibly at the latest at first interaction that they are interacting with an AI system.",
+              howToInform: "Guidelines, paras. 37–38: Use prominent UI text/banner/first-turn greeting, explicit spoken notice at start of voice calls, or persistent visual AI icons. Do not rely solely on T&Cs/URLs, hidden metadata, generic 'assistant' labels, vague site-wide notices, or bare technology statements."
+            });
+          }
+        }
+
+        // P2: Synthetic Content Marking & Detection (Split Media vs. Text)
+        if (s.p2Synthetic === null) {
+          if (activeNodeId === "P2_SYNTHETIC") nodeStatus.P2_SYNTHETIC = "active";
+        } else if (s.p2Synthetic === false) {
+          nodeStatus.P2_SYNTHETIC = "pass";
+          nodeStatus.P2_MEDIA = "pass";
+          nodeStatus.P2_TEXT = "pass";
+          auditLog.push({
+            step: "P2",
+            citation: "Art. 50(2), EU AI Act",
+            status: "EXEMPT",
+            text: "System does not generate or manipulate synthetic audio, image, video, or text."
+          });
+        } else {
+          if (s.p2HasMedia === null || s.p2HasText === null) {
+            if (activeNodeId === "P2_SYNTHETIC") nodeStatus.P2_SYNTHETIC = "active";
+          } else {
+            nodeStatus.P2_SYNTHETIC = "pass";
+            const mods = [s.p2HasMedia ? "Image/Video/Audio" : null, s.p2HasText ? "Text" : null].filter(Boolean);
+            auditLog.push({
+              step: "P2",
+              citation: "Art. 50(2), EU AI Act",
+              status: "PASS",
+              text: "Synthetic content modality selected: " + mods.join(" & ") + "."
+            });
+          }
+
+          // P2a: Media Sub-Tree
+          if (s.p2HasMedia === false) {
+            nodeStatus.P2_MEDIA = "pass";
+          } else if (s.p2HasMedia === true) {
+            if (s.p2MediaExemptOrOutside === null) {
+              if (activeNodeId === "P2_MEDIA") nodeStatus.P2_MEDIA = "active";
+            } else if (s.p2MediaExemptOrOutside === true && !s.p2MediaBorderline) {
+              nodeStatus.P2_MEDIA = "pass";
+              auditLog.push({
+                step: "P2a",
+                citation: "Art. 50(2), EU AI Act",
+                status: "EXEMPT",
+                text: "Image, video, or audio output is outside scope or within a standard/minor editing exemption (Guidelines, para. 92)."
+              });
+            } else {
+              if (s.p2MediaBorderline) {
+                nodeStatus.P2_MEDIA = "escalate";
+                escalations.push({
+                  citation: "Art. 50(2), EU AI Act",
+                  reason: "Closed-loop isolation or substantial media manipulation boundary is borderline and routed to Legal Escalation."
+                });
+                auditLog.push({
+                  step: "P2a",
+                  citation: "Art. 50(2), EU AI Act",
+                  status: "ESCALATE",
+                  text: "Borderline image/video/audio carve-out routed to Legal Escalation; marking & detection obligation flagged."
+                });
+              } else {
+                nodeStatus.P2_MEDIA = "obligation";
+                auditLog.push({
+                  step: "P2a",
+                  citation: "Art. 50(2) & Art. 50(5), EU AI Act",
+                  status: "OBLIGATION",
+                  text: "Machine-readable marking & detection mechanism required for synthetic image, video, or audio."
+                });
+              }
+
+              obligations.push({
+                article: "Art. 50(2) & Art. 50(5), EU AI Act",
+                title: "Machine-Readable Media Marking & Accessible Detection",
+                requirement: "Mark synthetic image, video, or audio outputs in a machine-readable format and provide an effective, interoperable, robust, and reliable detection mechanism.",
+                howToInform: "Code of Practice, Section 1: Apply multi-layered digitally signed metadata plus an imperceptible watermark for disseminable media (single layer only for closed physical products)."
+              });
+            }
+          }
+
+          // P2b: Text Sub-Tree
+          if (s.p2HasText === false) {
+            nodeStatus.P2_TEXT = "pass";
+          } else if (s.p2HasText === true) {
+            if (s.p2TextExemptOrOutside === null) {
+              if (activeNodeId === "P2_TEXT") nodeStatus.P2_TEXT = "active";
+            } else if (s.p2TextExemptOrOutside === true && !s.p2TextBorderline) {
+              nodeStatus.P2_TEXT = "pass";
+              auditLog.push({
+                step: "P2b",
+                citation: "Art. 50(2), EU AI Act",
+                status: "EXEMPT",
+                text: "Text output is outside scope or within a standard/minor editing exemption (code/JSON/M2M, closed-loop B2B, under 200 tokens, or minor edit)."
+              });
+            } else {
+              if (s.p2TextBorderline) {
+                nodeStatus.P2_TEXT = "escalate";
+                escalations.push({
+                  citation: "Art. 50(2), EU AI Act",
+                  reason: "Closed-loop isolation or substantial semantic text edit boundary is borderline and routed to Legal Escalation."
+                });
+                auditLog.push({
+                  step: "P2b",
+                  citation: "Art. 50(2), EU AI Act",
+                  status: "ESCALATE",
+                  text: "Borderline text carve-out routed to Legal Escalation; marking & detection obligation flagged."
+                });
+              } else {
+                nodeStatus.P2_TEXT = "obligation";
+                auditLog.push({
+                  step: "P2b",
+                  citation: "Art. 50(2) & Art. 50(5), EU AI Act",
+                  status: "OBLIGATION",
+                  text: "Machine-readable marking & detection mechanism required for synthetic text."
+                });
+              }
+
+              obligations.push({
+                article: "Art. 50(2) & Art. 50(5), EU AI Act",
+                title: "Machine-Readable Text Marking & Accessible Detection",
+                requirement: "Mark synthetic text outputs in a machine-readable format and provide an effective, interoperable, robust, and reliable detection mechanism.",
+                howToInform: "Code of Practice, Section 1: Apply signed metadata for containerised text (PDF, DOCX, HTML) and single-layer imperceptible watermarking for free-form text over 200 tokens."
+              });
+            }
+          }
+        }
+      }
+
+      // ---------------- DEPLOYER EVALUATION ----------------
+      if (s.isDeployer) {
+        // D1: Emotion / Biometric Categorisation
+        if (s.d1EmotionBio === null) {
+          if (activeNodeId === "D1_EMOTION") nodeStatus.D1_EMOTION = "active";
+        } else if (s.d1EmotionBio === false) {
+          nodeStatus.D1_EMOTION = "pass";
+          auditLog.push({
+            step: "D1",
+            citation: "Art. 50(3), EU AI Act",
+            status: "EXEMPT",
+            text: "No emotion recognition or biometric categorisation system deployed."
+          });
+        } else {
+          if (s.d1Art5Risk) {
+            escalations.push({
+              citation: "Art. 50(3) & Art. 5, EU AI Act",
+              reason: "Borderline or prohibited context check routed to Legal Escalation alongside Art. 50(3), EU AI Act transparency notice."
+            });
+          }
+          nodeStatus.D1_EMOTION = s.d1Art5Risk ? "escalate" : "obligation";
+          obligations.push({
+            article: "Art. 50(3) & Art. 50(5), EU AI Act",
+            title: "Inform Exposed Persons of Emotion / Biometric Categorisation",
+            requirement: "Inform natural persons exposed to the system of its operation clearly, distinguishably, and accessibly at the latest at first interaction or exposure.",
+            howToInform: "Guidelines, paras. 37–38: Provide clear, prominent notice prior to or at first exposure rather than burying it in T&Cs or general policies."
+          });
+          auditLog.push({
+            step: "D1",
+            citation: "Art. 50(3) & Art. 50(5), EU AI Act",
+            status: s.d1Art5Risk ? "ESCALATE" : "OBLIGATION",
+            text: s.d1Art5Risk
+              ? "Borderline emotion/biometric context routed to Legal Escalation; Art. 50(3), EU AI Act notice also flagged."
+              : "Deployer transparency notice required for emotion/biometric categorisation."
+          });
+        }
+
+        // D2: Modality
+        if (s.d2HasMedia === null || s.d2HasText === null) {
+          if (activeNodeId === "D2_MODALITY") nodeStatus.D2_MODALITY = "active";
+        } else if (!s.d2HasMedia && !s.d2HasText) {
+          nodeStatus.D2_MODALITY = "pass";
+          auditLog.push({
+            step: "D2",
+            citation: "Art. 50(4), EU AI Act",
+            status: "EXEMPT",
+            text: "Deployer does not generate or manipulate synthetic media or published text."
+          });
+        } else {
+          nodeStatus.D2_MODALITY = "pass";
+        }
+
+        // D2a & D2b: Deep Fakes
+        if (s.d2HasMedia === true) {
+          if (s.d2IsDeepfake === null) {
+            if (activeNodeId === "D2_DEEPFAKE") nodeStatus.D2_DEEPFAKE = "active";
+          } else if (s.d2IsDeepfake === false && !s.d2DeepfakeBorderline) {
+            nodeStatus.D2_DEEPFAKE = "pass";
+            nodeStatus.D2_ARTISTIC = "pass";
+            auditLog.push({
+              step: "D2a",
+              citation: "Art. 3(60), EU AI Act",
+              status: "EXEMPT",
+              text: "Content does not meet the 4 cumulative deep fake criteria (fanciful/unrealistic or minor Guidelines, para. 116 edit)."
+            });
+          } else {
+            if (s.d2DeepfakeBorderline) {
+              nodeStatus.D2_DEEPFAKE = "escalate";
+              escalations.push({
+                citation: "Art. 3(60) & Art. 50(4), EU AI Act",
+                reason: "Borderline deep fake assessment (authenticity perception or journalistic background edit) routed to Legal Escalation."
+              });
+              auditLog.push({
+                step: "D2a",
+                citation: "Art. 3(60), EU AI Act",
+                status: "ESCALATE",
+                text: "Borderline deep fake status routed to Legal Escalation."
+              });
+            } else {
+              nodeStatus.D2_DEEPFAKE = "pass";
+            }
+
+            if (s.d2Artistic === null) {
+              if (activeNodeId === "D2_ARTISTIC") nodeStatus.D2_ARTISTIC = "active";
+            } else if (s.d2Artistic === true && !s.d2ArtisticMixedOrRightsRisk) {
+              nodeStatus.D2_ARTISTIC = "obligation";
+              obligations.push({
+                article: "Art. 50(4), EU AI Act · Guidelines, para. 124",
+                title: "Attenuated Disclosure for Evidently Artistic / Creative / Satirical Work",
+                requirement: "Disclose the existence of AI-generated/manipulated content in an appropriate, accessible manner that does not hamper display or enjoyment of the work.",
+                howToInform: "Guidelines, para. 124 & Code of Practice, Section 2: Use non-disruptive disclosure and safeguard third-party rights, including personal data protection (GDPR) and IP rights."
+              });
+              auditLog.push({
+                step: "D2b",
+                citation: "Art. 50(4), EU AI Act · Guidelines, para. 124",
+                status: "OBLIGATION",
+                text: "Attenuated artistic/creative deep fake disclosure required with third-party rights safeguarded."
+              });
+            } else {
+              if (s.d2ArtisticMixedOrRightsRisk) {
+                nodeStatus.D2_ARTISTIC = "escalate";
+                escalations.push({
+                  citation: "Art. 50(4), EU AI Act · Guidelines, para. 124",
+                  reason: "Mixed informative/creative purpose or third-party GDPR/IP/personality rights safeguard routed to Legal Escalation."
+                });
+                auditLog.push({
+                  step: "D2b",
+                  citation: "Art. 50(4), EU AI Act · Guidelines, para. 124",
+                  status: "ESCALATE",
+                  text: "Mixed purpose or third-party rights check routed to Legal Escalation; standard deep fake disclosure applied."
+                });
+              } else {
+                nodeStatus.D2_ARTISTIC = "obligation";
+                auditLog.push({
+                  step: "D2b",
+                  citation: "Art. 50(4) & Art. 50(5), EU AI Act",
+                  status: "OBLIGATION",
+                  text: "Standard deep fake disclosure required at latest at first exposure."
+                });
+              }
+
+              obligations.push({
+                article: "Art. 50(4) & Art. 50(5), EU AI Act",
+                title: "Clear & Distinguishable Deep Fake Disclosure at First Exposure",
+                requirement: "Disclose clearly and distinguishably at the latest at first exposure that the image, audio, or video content has been artificially generated or manipulated.",
+                howToInform: "Guidelines, paras. 37–38 & Code of Practice, Section 2: Display prominent visual icon/label and/or audible disclaimer matched to the media modality; do not bury in T&Cs."
+              });
+            }
+          }
+        }
+
+        // D3 & D3a: Published Text on Matters of Public Interest
+        if (s.d2HasText === true) {
+          if (s.d3PublicText === null) {
+            if (activeNodeId === "D3_PUBLIC_TEXT") nodeStatus.D3_PUBLIC_TEXT = "active";
+          } else if (s.d3PublicText === false && !s.d3PublicTextBorderline) {
+            nodeStatus.D3_PUBLIC_TEXT = "pass";
+            nodeStatus.D3_EDITORIAL = "pass";
+            auditLog.push({
+              step: "D3",
+              citation: "Art. 50(4), EU AI Act · Guidelines, para. 131",
+              status: "EXEMPT",
+              text: "Text is outside scope of Art. 50(4), EU AI Act public-interest text disclosure (Guidelines, para. 131)."
+            });
+          } else {
+            if (s.d3PublicTextBorderline) {
+              nodeStatus.D3_PUBLIC_TEXT = "escalate";
+              escalations.push({
+                citation: "Art. 50(4), EU AI Act · Guidelines, para. 131",
+                reason: "Borderline public-interest text assessment routed to Legal Escalation."
+              });
+              auditLog.push({
+                step: "D3",
+                citation: "Art. 50(4), EU AI Act · Guidelines, para. 131",
+                status: "ESCALATE",
+                text: "Borderline public-interest text classification routed to Legal Escalation."
+              });
+            } else {
+              nodeStatus.D3_PUBLIC_TEXT = "pass";
+            }
+
+            if (s.d3EditorialReview === null) {
+              if (activeNodeId === "D3_EDITORIAL") nodeStatus.D3_EDITORIAL = "active";
+            } else if (s.d3EditorialReview === true && !s.d3ReviewPostEditRisk) {
+              nodeStatus.D3_EDITORIAL = "pass";
+              auditLog.push({
+                step: "D3a",
+                citation: "Art. 50(4), EU AI Act · Guidelines, Section 6.2.3",
+                status: "EXEMPT",
+                text: "Exempt via substantive human review/editorial control and identifiable editorial responsibility with no substantive post-review AI edits."
+              });
+            } else {
+              if (s.d3ReviewPostEditRisk) {
+                nodeStatus.D3_EDITORIAL = "escalate";
+                escalations.push({
+                  citation: "Art. 50(4), EU AI Act · Guidelines, Section 6.2.3",
+                  reason: "Editorial review depth, editorial responsibility, or post-review AI edits routed to Legal Escalation."
+                });
+                auditLog.push({
+                  step: "D3a",
+                  citation: "Art. 50(4), EU AI Act · Guidelines, Section 6.2.3",
+                  status: "ESCALATE",
+                  text: "Editorial review or post-review AI edits routed to Legal Escalation; precautionary text disclosure applied."
+                });
+              } else {
+                nodeStatus.D3_EDITORIAL = "obligation";
+                auditLog.push({
+                  step: "D3a",
+                  citation: "Art. 50(4) & Art. 50(5), EU AI Act",
+                  status: "OBLIGATION",
+                  text: "Public-interest AI text disclosure required at latest at first exposure."
+                });
+              }
+
+              obligations.push({
+                article: "Art. 50(4) & Art. 50(5), EU AI Act",
+                title: "Disclose AI-Generated / Manipulated Public-Interest Text",
+                requirement: "Clearly and distinguishably disclose at the latest at first exposure that the published text was artificially generated or manipulated.",
+                howToInform: "Guidelines, paras. 37–38 & Code of Practice, Section 2: Place clear, prominent disclosure at the top of the published text."
+              });
+            }
+          }
+        }
+      }
+
+      return {
+        currentStep: currentStep,
+        obligations: obligations,
+        escalations: escalations,
+        auditLog: auditLog,
+        nodeStatus: nodeStatus,
+        isComplete: currentStep === null
+      };
+    }
+
+    // =========================================================================
+    // 6. USER INTERACTION HANDLERS (Buttons, Free-Text, Undo)
+    // =========================================================================
+    function pushHistory() {
+      const snapshot = JSON.parse(JSON.stringify({
+        systemName: state.systemName,
+        isProvider: state.isProvider,
+        isDeployer: state.isDeployer,
+        p1Direct: state.p1Direct,
+        p1Obvious: state.p1Obvious,
+        p1Borderline: state.p1Borderline,
+        p2Synthetic: state.p2Synthetic,
+        p2HasMedia: state.p2HasMedia,
+        p2HasText: state.p2HasText,
+        p2MediaExemptOrOutside: state.p2MediaExemptOrOutside,
+        p2MediaBorderline: state.p2MediaBorderline,
+        p2TextExemptOrOutside: state.p2TextExemptOrOutside,
+        p2TextBorderline: state.p2TextBorderline,
+        d1EmotionBio: state.d1EmotionBio,
+        d1Art5Risk: state.d1Art5Risk,
+        d2HasMedia: state.d2HasMedia,
+        d2HasText: state.d2HasText,
+        d2IsDeepfake: state.d2IsDeepfake,
+        d2DeepfakeBorderline: state.d2DeepfakeBorderline,
+        d2Artistic: state.d2Artistic,
+        d2ArtisticMixedOrRightsRisk: state.d2ArtisticMixedOrRightsRisk,
+        d3PublicText: state.d3PublicText,
+        d3PublicTextBorderline: state.d3PublicTextBorderline,
+        d3EditorialReview: state.d3EditorialReview,
+        d3ReviewPostEditRisk: state.d3ReviewPostEditRisk,
+        messages: state.messages,
+        selectedNodeId: state.selectedNodeId
+      }));
+      state.historyStack.push(snapshot);
+    }
+
+    function undoStep() {
+      if (state.historyStack.length === 0) return;
+      const prev = state.historyStack.pop();
+      const stack = state.historyStack;
+      const tab = state.activeTab;
+      state = Object.assign({}, prev, { historyStack: stack, activeTab: tab });
+      renderAll();
+      showToast("Reverted to previous step");
+    }
+
+    function resetSession() {
+      const tab = state.activeTab;
+      state = createInitialState();
+      state.activeTab = tab;
+      initChat();
+      renderAll();
+      showToast("Session reset");
+    }
+
+    function applyAnswer(value, userDisplayText) {
+      const step = getNextStep(state);
+      if (!step) return;
+
+      pushHistory();
+      state.messages.push({ sender: "user", text: userDisplayText });
+
+      let agentNote = "";
+      let statusRefs = [];
+
+      switch (step.stepKey) {
+        case "ROLE":
+          statusRefs = ["Arts. 3(3)–(4), EU AI Act"];
+          if (value === "provider") {
+            state.isProvider = true;
+            state.isDeployer = false;
+            agentNote = "Recorded role: Provider. Evaluating Provider obligations under Art. 50(1) and Art. 50(2), EU AI Act.";
+          } else if (value === "deployer") {
+            state.isProvider = false;
+            state.isDeployer = true;
+            agentNote = "Recorded role: Deployer. Evaluating Deployer obligations under Art. 50(3) and Art. 50(4), EU AI Act.";
+          } else if (value === "both") {
+            state.isProvider = true;
+            state.isDeployer = true;
+            agentNote = "Recorded dual role: Provider & Deployer. Evaluating both branches.";
+          } else {
+            state.isProvider = true;
+            state.isDeployer = true;
+            agentNote = "Role classification flagged for Legal Escalation. Evaluating both Provider and Deployer branches for scoping visibility.";
+          }
+          break;
+
+        case "P1_DIRECT":
+          statusRefs = ["Art. 50(1), EU AI Act", "Guidelines, para. 45"];
+          if (value === "yes") {
+            state.p1Direct = true;
+            agentNote = "Direct human interaction confirmed. Checking obviousness under Guidelines, para. 45 next.";
+          } else if (value === "no") {
+            state.p1Direct = false;
+            agentNote = "No direct human interaction—Art. 50(1), EU AI Act does not apply. Moving to Art. 50(2), EU AI Act synthetic content.";
+          } else {
+            state.p1Direct = true;
+            state.p1Borderline = true;
+            agentNote = "Legal Escalation flagged: Direct interaction boundary marked borderline. Continuing to check obviousness.";
+          }
+          break;
+
+        case "P1_OBVIOUS":
+          statusRefs = ["Art. 50(1), EU AI Act", "Guidelines, para. 45", "Art. 50(5), EU AI Act"];
+          if (value === "yes") {
+            state.p1Obvious = true;
+            agentNote = "Art. 50(1), EU AI Act notice excused based on obviousness to the foreseeable audience (Guidelines, para. 45).";
+          } else if (value === "no") {
+            state.p1Obvious = false;
+            agentNote = "Obligation triggered (Art. 50(1), EU AI Act): Clear, distinguishable disclosure required at or before first interaction (Guidelines, paras. 37–38).";
+          } else {
+            state.p1Obvious = false;
+            state.p1Borderline = true;
+            agentNote = "Legal Escalation flagged (Guidelines, para. 45): Obviousness to the foreseeable audience is borderline. Precautionary Art. 50(1), EU AI Act disclosure triggered.";
+          }
+          break;
+
+        case "P2_SYNTHETIC":
+          statusRefs = ["Art. 50(2), EU AI Act"];
+          if (value === "yes") {
+            state.p2Synthetic = true;
+            agentNote = "Synthetic content generation or manipulation confirmed. Selecting modalities next.";
+          } else if (value === "no") {
+            state.p2Synthetic = false;
+            agentNote = "No synthetic content generated or manipulated—Art. 50(2), EU AI Act does not apply.";
+          } else {
+            state.p2Synthetic = true;
+            state.p2MediaBorderline = true;
+            state.p2TextBorderline = true;
+            agentNote = "Legal Escalation flagged: Synthetic content scope marked borderline. Selecting modalities next.";
+          }
+          break;
+
+        case "P2_MODALITY":
+          statusRefs = ["Art. 50(2), EU AI Act", "Art. 50(5), EU AI Act"];
+          if (value === "media") {
+            state.p2HasMedia = true;
+            state.p2HasText = false;
+            agentNote = "Selected Image, video, or audio. Evaluating the Art. 50(2), EU AI Act media sub-tree.";
+          } else if (value === "text") {
+            state.p2HasMedia = false;
+            state.p2HasText = true;
+            agentNote = "Selected Text. Evaluating the Art. 50(2), EU AI Act text sub-tree.";
+          } else if (value === "both") {
+            state.p2HasMedia = true;
+            state.p2HasText = true;
+            agentNote = "Selected Both. Evaluating the image, video, or audio sub-tree first, followed by the text sub-tree.";
+          } else {
+            state.p2HasMedia = true;
+            state.p2HasText = true;
+            state.p2MediaBorderline = true;
+            state.p2TextBorderline = true;
+            agentNote = "Modality marked borderline for Legal Escalation. Evaluating both sub-trees.";
+          }
+          break;
+
+        case "P2_MEDIA_EXEMPT":
+          statusRefs = ["Art. 50(2), EU AI Act", "Art. 50(5), EU AI Act"];
+          if (value === "yes") {
+            state.p2MediaExemptOrOutside = true;
+            agentNote = "Image, video, or audio output is outside scope or within a standard/minor editing exemption (Guidelines, para. 92).";
+          } else if (value === "no") {
+            state.p2MediaExemptOrOutside = false;
+            agentNote = "Obligation triggered (Art. 50(2), EU AI Act): Machine-readable media marking and an accessible detection mechanism are required.";
+          } else {
+            state.p2MediaExemptOrOutside = false;
+            state.p2MediaBorderline = true;
+            agentNote = "Legal Escalation flagged (Art. 50(2), EU AI Act): Closed-loop isolation or substantial media edit boundary routed to Legal Escalation.";
+          }
+          break;
+
+        case "P2_TEXT_EXEMPT":
+          statusRefs = ["Art. 50(2), EU AI Act", "Art. 50(5), EU AI Act"];
+          if (value === "yes") {
+            state.p2TextExemptOrOutside = true;
+            agentNote = "Text output is outside scope or within a standard/minor editing exemption (Guidelines, para. 92).";
+          } else if (value === "no") {
+            state.p2TextExemptOrOutside = false;
+            agentNote = "Obligation triggered (Art. 50(2), EU AI Act): Machine-readable text marking and an accessible detection mechanism are required.";
+          } else {
+            state.p2TextExemptOrOutside = false;
+            state.p2TextBorderline = true;
+            agentNote = "Legal Escalation flagged (Art. 50(2), EU AI Act): Closed-loop isolation or substantial semantic text edit boundary routed to Legal Escalation.";
+          }
+          break;
+
+        case "D1_EMOTION":
+          statusRefs = ["Art. 50(3), EU AI Act", "Art. 50(5), EU AI Act"];
+          if (value === "no") {
+            state.d1EmotionBio = false;
+            agentNote = "No emotion recognition or biometric categorisation deployed (Art. 50(3), EU AI Act not triggered).";
+          } else if (value === "yes") {
+            state.d1EmotionBio = true;
+            agentNote = "Obligation triggered (Art. 50(3), EU AI Act): Clear, distinguishable notice to exposed natural persons is required at or before first exposure.";
+          } else {
+            state.d1EmotionBio = true;
+            state.d1Art5Risk = true;
+            agentNote = "Legal Escalation flagged (Art. 50(3), EU AI Act): Borderline emotion/biometric context routed to Legal Escalation; transparency notice also flagged.";
+          }
+          break;
+
+        case "D2_MODALITY":
+          statusRefs = ["Art. 50(4), EU AI Act", "Art. 50(5), EU AI Act"];
+          if (value === "media") {
+            state.d2HasMedia = true;
+            state.d2HasText = false;
+            agentNote = "Selected Image, Video, or Audio—checking the 4 cumulative deep fake criteria (Art. 3(60), EU AI Act) next.";
+          } else if (value === "text") {
+            state.d2HasMedia = false;
+            state.d2HasText = true;
+            agentNote = "Selected Published Text—evaluating public-interest text scope (Guidelines, para. 131) next.";
+          } else if (value === "both") {
+            state.d2HasMedia = true;
+            state.d2HasText = true;
+            agentNote = "Selected Both Media and Text—evaluating deep fake criteria first, then public-interest published text rules.";
+          } else if (value === "neither") {
+            state.d2HasMedia = false;
+            state.d2HasText = false;
+            agentNote = "Neither synthetic media nor published text deployed (Art. 50(4), EU AI Act not triggered).";
+          } else {
+            state.d2HasMedia = true;
+            state.d2HasText = true;
+            state.d2DeepfakeBorderline = true;
+            state.d2PublicTextBorderline = true;
+            agentNote = "Legal Escalation flagged: Deployer output modality marked borderline. Evaluating both sub-branches.";
+          }
+          break;
+
+        case "D2_DEEPFAKE":
+          statusRefs = ["Art. 3(60), EU AI Act", "Art. 50(4), EU AI Act", "Art. 50(5), EU AI Act"];
+          if (value === "no") {
+            state.d2IsDeepfake = false;
+            agentNote = "Does not meet all 4 cumulative deep fake criteria (Art. 3(60), EU AI Act). No Art. 50(4), EU AI Act deep fake disclosure required.";
+          } else if (value === "yes") {
+            state.d2IsDeepfake = true;
+            agentNote = "Meets all 4 deep fake criteria. Checking whether it forms part of an evidently artistic, creative, satirical, or fictional work (Guidelines, para. 124) next.";
+          } else {
+            state.d2IsDeepfake = true;
+            state.d2DeepfakeBorderline = true;
+            agentNote = "Legal Escalation flagged (Art. 3(60), EU AI Act): Borderline deep fake status routed to Legal Escalation.";
+          }
+          break;
+
+        case "D2_ARTISTIC":
+          statusRefs = ["Art. 50(4), EU AI Act", "Art. 50(5), EU AI Act"];
+          if (value === "yes") {
+            state.d2Artistic = true;
+            agentNote = "Obligation triggered (Art. 50(4), EU AI Act · Guidelines, para. 124): Attenuated disclosure required that does not hamper display or enjoyment, with third-party rights safeguarded.";
+          } else if (value === "no") {
+            state.d2Artistic = false;
+            agentNote = "Obligation triggered (Art. 50(4), EU AI Act): Standard clear and distinguishable deep fake disclosure required at latest at first exposure.";
+          } else {
+            state.d2Artistic = false;
+            state.d2ArtisticMixedOrRightsRisk = true;
+            agentNote = "Legal Escalation flagged (Guidelines, para. 124): Mixed informative/creative purpose or third-party rights safeguard routed to Legal Escalation.";
+          }
+          break;
+
+        case "D3_PUBLIC_TEXT":
+          statusRefs = ["Art. 50(4), EU AI Act", "Art. 50(5), EU AI Act"];
+          if (value === "no") {
+            state.d3PublicText = false;
+            agentNote = "Outside scope of Art. 50(4), EU AI Act public-interest text disclosure (Guidelines, para. 131).";
+          } else if (value === "yes") {
+            state.d3PublicText = true;
+            agentNote = "In scope of Guidelines, para. 131 (published text on a matter of public interest). Checking human editorial review and responsibility (Guidelines, Section 6.2.3) next.";
+          } else {
+            state.d3PublicText = true;
+            state.d3PublicTextBorderline = true;
+            agentNote = "Legal Escalation flagged (Guidelines, para. 131): Borderline public-interest text classification routed to Legal Escalation.";
+          }
+          break;
+
+        case "D3_EDITORIAL":
+          statusRefs = ["Art. 50(4), EU AI Act", "Art. 50(5), EU AI Act"];
+          if (value === "yes") {
+            state.d3EditorialReview = true;
+            agentNote = "Exempt (Guidelines, Section 6.2.3): Substantive human review/editorial control and identifiable editorial responsibility confirmed, with no substantive post-review AI edits.";
+          } else if (value === "no") {
+            state.d3EditorialReview = false;
+            agentNote = "Obligation triggered (Art. 50(4), EU AI Act): Clear, distinguishable disclosure required at latest at first exposure of the published text.";
+          } else {
+            state.d3EditorialReview = false;
+            state.d3ReviewPostEditRisk = true;
+            agentNote = "Legal Escalation flagged (Guidelines, Section 6.2.3): Human editorial review or post-review AI edits routed to Legal Escalation; precautionary disclosure applied.";
+          }
+          break;
+      }
+
+      if (agentNote) {
+        state.messages.push({ sender: "status", text: agentNote, refs: statusRefs });
+      }
+
+      const next = getNextStep(state);
+      if (next) {
+        state.selectedNodeId = next.nodeId;
+        state.messages.push({
+          sender: "agent",
+          text: next.text,
+          examples: next.examples || null,
+          refs: next.refs,
+          guidanceRef: next.guidanceRef
+        });
+      } else {
+        state.messages.push({
+          sender: "agent",
+          text: "Scoping complete. Every applicable branch of the Article 50, EU AI Act decision tree has been evaluated. Review your 1-Page Summary & Audit Log on the right.",
+          examples: null,
+          refs: ["Art. 50, EU AI Act", "Art. 50(5), EU AI Act"],
+          guidanceRef: null
+        });
+      }
+
+      renderAll();
+    }
+
+    function handleTextSubmit(e) {
+      e.preventDefault();
+      const inputEl = document.getElementById("chat-input");
+      const raw = inputEl.value.trim();
+      if (!raw) return;
+      inputEl.value = "";
+
+      const step = getNextStep(state);
+      if (!step) {
+        state.messages.push({ sender: "user", text: raw });
+        state.messages.push({
+          sender: "agent",
+          text: "The decision tree is complete. Click Back, Reset, or open the 1-Page Summary & Audit Log tab.",
+          refs: ["Art. 50, EU AI Act"]
+        });
+        renderAll();
+        return;
+      }
+
+      const lower = raw.toLowerCase();
+
+      if (step.stepKey === "ROLE") {
+        if (lower.includes("both") || (lower.includes("provider") && lower.includes("deployer"))) {
+          return applyAnswer("both", raw);
+        }
+        if (lower.includes("provider") || lower.includes("develop") || lower.includes("build")) {
+          return applyAnswer("provider", raw);
+        }
+        if (lower.includes("deployer") || lower.includes("use") || lower.includes("publish")) {
+          return applyAnswer("deployer", raw);
+        }
+      }
+
+      if (step.stepKey === "P2_MODALITY") {
+        if (lower.includes("both")) return applyAnswer("both", raw);
+        if (lower.includes("video") || lower.includes("image") || lower.includes("audio") || lower.includes("media") || lower.includes("photo")) return applyAnswer("media", raw);
+        if (lower.includes("text") || lower.includes("article") || lower.includes("code")) return applyAnswer("text", raw);
+      }
+
+      if (step.stepKey === "D2_MODALITY") {
+        if (lower.includes("both")) return applyAnswer("both", raw);
+        if (lower.includes("neither") || lower.includes("none") || lower.includes("no")) return applyAnswer("neither", raw);
+        if (lower.includes("video") || lower.includes("image") || lower.includes("audio") || lower.includes("media") || lower.includes("photo")) return applyAnswer("media", raw);
+        if (lower.includes("text") || lower.includes("article") || lower.includes("blog") || lower.includes("post")) return applyAnswer("text", raw);
+      }
+
+      const hasBorderlineOption = step.options.some(function (o) {
+        return o.value === "borderline" || o.value === "art5_risk";
+      });
+      if (hasBorderlineOption && (lower.includes("borderline") || lower.includes("unclear") || lower.includes("not sure") || lower.includes("escalat") || lower.includes("mixed") || lower.includes("maybe") || lower.includes("grey"))) {
+        const bOpt = step.options.find(function (o) {
+          return o.value === "borderline" || o.value === "art5_risk";
+        });
+        return applyAnswer(bOpt.value, raw);
+      }
+
+      if (/^(yes|y|yeah|yep|true|correct|it does|we do)\b/.test(lower)) {
+        return applyAnswer("yes", raw);
+      }
+      if (/^(no|n|nope|false|not|neither)\b/.test(lower)) {
+        return applyAnswer("no", raw);
+      }
+
+      state.messages.push({ sender: "user", text: raw });
+      state.messages.push({
+        sender: "agent",
+        text: "Please select one of the answer options below, or choose Borderline / Needs Legal Escalation if the facts sit in a grey area.",
+        examples: step.examples || null,
+        refs: step.refs,
+        guidanceRef: step.guidanceRef
+      });
+      renderAll();
+    }
+
+    // =========================================================================
+    // 7. RENDERING FUNCTIONS (Chat, Flowchart, Inspector, Guidance, Summary)
+    // =========================================================================
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;");
+    }
+
+    function formatPlainText(str) {
+      return escapeHtml(str).replace(/\n/g, "<br/>");
+    }
+
+    function renderChat() {
+      const evaluation = evaluateState(state);
+      const container = document.getElementById("chat-messages");
+      const quickContainer = document.getElementById("quick-replies");
+      const progressBadge = document.getElementById("progress-badge");
+      const undoBtn = document.getElementById("btn-undo");
+
+      undoBtn.disabled = state.historyStack.length === 0;
+      progressBadge.textContent = evaluation.currentStep ? evaluation.currentStep.progressLabel : "Complete";
+
+      container.innerHTML = state.messages.map(function (m) {
+        if (m.sender === "user") {
+          return (
+            '<div class="flex justify-end">' +
+              '<div class="max-w-[85%] rounded-2xl rounded-br-sm bg-indigo-600 text-white px-4 py-3 text-[20px] leading-snug shadow-2xs">' +
+                escapeHtml(m.text) +
+              '</div>' +
+            '</div>'
+          );
+        }
+
+        if (m.sender === "status") {
+          const isEsc = m.text.indexOf("Legal Escalation") !== -1;
+          const isOb = m.text.indexOf("Obligation triggered") !== -1;
+          const boxStyle = isEsc
+            ? "bg-amber-50 border-amber-200 text-amber-900"
+            : isOb
+            ? "bg-rose-50 border-rose-200 text-rose-900"
+            : "bg-slate-100 border-slate-200 text-slate-700";
+          const refsHtml = (m.refs && m.refs.length)
+            ? '<div class="mt-2 pt-1.5 border-t border-black/5 flex flex-wrap items-center gap-1.5">' +
+                m.refs.map(function (r) {
+                  return '<span class="text-[11px] font-medium px-2 py-0.5 rounded-md bg-slate-200/80 text-slate-700">' + escapeHtml(r) + '</span>';
+                }).join("") +
+              '</div>'
+            : "";
+          return (
+            '<div class="px-3.5 py-2.5 rounded-xl border text-xs leading-relaxed ' + boxStyle + '">' +
+              '<div>' + formatPlainText(m.text) + '</div>' +
+              refsHtml +
+            '</div>'
+          );
+        }
+
+        const hasFooter = (m.refs && m.refs.length > 0) || m.guidanceRef;
+        const examplesHtml = (m.examples && m.examples.length > 0)
+          ? '<div class="mt-3 rounded-xl bg-indigo-50/80 border border-indigo-200 px-3.5 py-2.5 text-[13px] leading-relaxed text-slate-700 space-y-1.5">' +
+              m.examples.map(function (ex) {
+                return '<div>' + formatPlainText(ex) + '</div>';
+              }).join("") +
+            '</div>'
+          : "";
+
+        const footerHtml = hasFooter
+          ? '<div class="mt-3.5 pt-2.5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">' +
+              '<div class="flex flex-wrap items-center gap-1.5">' +
+                (m.refs || []).map(function (r) {
+                  return '<span class="text-[11px] font-medium px-2 py-0.5 rounded-md bg-slate-100 text-slate-600 border border-slate-200/80">' + escapeHtml(r) + '</span>';
+                }).join("") +
+              '</div>' +
+              (m.guidanceRef
+                ? '<button onclick="openGuidanceSection(\'' + m.guidanceRef + '\')" class="text-xs font-semibold text-indigo-600 hover:text-indigo-800 underline">View Guidance Examples</button>'
+                : '') +
+            '</div>'
+          : "";
+
+        return (
+          '<div class="flex justify-start">' +
+            '<div class="max-w-[94%] rounded-2xl rounded-bl-sm bg-white border border-slate-200 px-4 py-4 text-[20px] text-slate-800 shadow-2xs">' +
+              '<div class="leading-snug">' + formatPlainText(m.text) + '</div>' +
+              examplesHtml +
+              footerHtml +
+            '</div>' +
+          '</div>'
+        );
+      }).join("");
+
+      container.scrollTop = container.scrollHeight;
+
+      if (evaluation.currentStep) {
+        quickContainer.innerHTML = evaluation.currentStep.options.map(function (opt) {
+          let cls = "bg-indigo-600 hover:bg-indigo-700 text-white border-indigo-600";
+          if (opt.style === "secondary") cls = "bg-slate-100 hover:bg-slate-200 text-slate-800 border-slate-300";
+          if (opt.style === "amber") cls = "bg-amber-50 hover:bg-amber-100 text-amber-900 border-amber-300";
+          if (opt.style === "indigo") cls = "bg-slate-900 hover:bg-slate-800 text-white border-slate-900";
+          const safeVal = opt.value.replace(/'/g, "\\'");
+          const safeLbl = opt.label.replace(/'/g, "\\'");
+          return (
+            '<button onclick="applyAnswer(\'' + safeVal + '\', \'' + safeLbl + '\')" ' +
+              'class="text-[20px] leading-snug font-medium px-4 py-3 rounded-xl border transition shadow-2xs text-left ' + cls + '">' +
+              escapeHtml(opt.label) +
+            '</button>'
+          );
+        }).join("");
+      } else {
+        quickContainer.innerHTML =
+          '<button onclick="switchTab(\'summary\')" class="text-[20px] leading-snug font-semibold px-4 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white shadow-2xs transition">' +
+            'Open 1-Page Summary &amp; Audit Log' +
+          '</button>';
+      }
+    }
+
+    function getConnectorStroke(status) {
+      if (status === "escalate") return "#f59e0b";
+      if (status === "obligation") return "#f43f5e";
+      if (status === "pass") return "#10b981";
+      if (status === "active") return "#4f46e5";
+      return "#cbd5e1";
+    }
+
+    function renderVerticalConnector(status) {
+      const stroke = getConnectorStroke(status);
+      return (
+        '<div class="flex justify-center my-1" aria-hidden="true">' +
+          '<svg width="20" height="22" viewBox="0 0 20 22" fill="none">' +
+            '<path d="M10 1V18M10 18L5.5 13.5M10 18L14.5 13.5" stroke="' + stroke + '" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>' +
+          '</svg>' +
+        '</div>'
+      );
+    }
+
+    function renderSplitConnector(leftStatus, rightStatus) {
+      const lStroke = getConnectorStroke(leftStatus);
+      const rStroke = getConnectorStroke(rightStatus);
+      return (
+        '<div class="w-full my-1" aria-hidden="true">' +
+          '<svg class="w-full h-6" viewBox="0 0 200 24" preserveAspectRatio="none" fill="none">' +
+            '<path d="M100 0V9H50V22" stroke="' + lStroke + '" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linecap="round" stroke-linejoin="round"/>' +
+            '<path d="M100 0V9H150V22" stroke="' + rStroke + '" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linecap="round" stroke-linejoin="round"/>' +
+          '</svg>' +
+        '</div>'
+      );
+    }
+
+    function renderNodeCard(nodeId, nodeStatus) {
+      const node = TREE_NODES[nodeId];
+      const status = nodeStatus[nodeId];
+      const isSelected = state.selectedNodeId === nodeId;
+
+      const styles = {
+        pending: "bg-white border-slate-200 text-slate-600 opacity-80",
+        active: "bg-indigo-50/80 border-indigo-600 ring-2 ring-indigo-500/20 text-slate-900",
+        pass: "bg-emerald-50/55 border-emerald-300 text-slate-800",
+        obligation: "bg-rose-50/75 border-rose-300 text-slate-900",
+        escalate: "bg-amber-50/85 border-amber-400 text-slate-900"
+      };
+
+      const statusPill = {
+        pending: '<span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-slate-100 text-slate-500">Pending</span>',
+        active: '<span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-indigo-600 text-white">Active Path</span>',
+        pass: '<span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-100 text-emerald-800">Completed / Exempt</span>',
+        obligation: '<span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-rose-100 text-rose-800">Obligation</span>',
+        escalate: '<span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-amber-200 text-amber-900">Legal Escalation</span>'
+      };
+
+      const judgmentBadge = node.judgment
+        ? '<div class="mt-1.5 inline-flex items-center text-[10px] font-semibold px-2 py-0.5 rounded bg-amber-100/80 text-amber-800 border border-amber-200">Judgment Call</div>'
+        : '';
+
+      return (
+        '<button onclick="selectNode(\'' + nodeId + '\')" ' +
+          'class="w-full text-left p-3.5 rounded-xl border transition-all hover:shadow-md ' + styles[status] + (isSelected ? ' ring-2 ring-slate-900/30' : '') + '">' +
+          '<div class="flex items-center justify-between gap-2 mb-1">' +
+            '<span class="text-[11px] font-semibold text-slate-500">' + escapeHtml(node.code) + '</span>' +
+            statusPill[status] +
+          '</div>' +
+          '<div class="text-xs sm:text-sm font-semibold leading-snug">' + escapeHtml(node.title) + '</div>' +
+          judgmentBadge +
+        '</button>'
+      );
+    }
+
+    function renderFlowchartAndInspector() {
+      const evaluation = evaluateState(state);
+      const ns = evaluation.nodeStatus;
+
+      const providerBadge = state.isProvider === true ? 'Active Branch' : (state.isProvider === false ? 'Not Applicable' : 'Awaiting Role');
+      const deployerBadge = state.isDeployer === true ? 'Active Branch' : (state.isDeployer === false ? 'Not Applicable' : 'Awaiting Role');
+
+      const container = document.getElementById("flowchart-container");
+      container.innerHTML =
+        '<div class="max-w-md mx-auto">' +
+          renderNodeCard("ROLE", ns) +
+        '</div>' +
+        renderSplitConnector(
+          state.isProvider === false ? "pending" : ns.ROLE,
+          state.isDeployer === false ? "pending" : ns.ROLE
+        ) +
+        '<div class="grid grid-cols-1 xl:grid-cols-2 gap-4">' +
+          '<div class="bg-white/90 rounded-2xl border border-slate-200 p-4 space-y-1 ' + (state.isProvider === false ? 'opacity-45' : '') + '">' +
+            '<div class="flex items-center justify-between border-b border-slate-100 pb-2 mb-2">' +
+              '<span class="text-xs font-bold uppercase tracking-wider text-indigo-700">Provider Branch · Art. 50(1) &amp; 50(2)</span>' +
+              '<span class="text-[11px] text-slate-500">' + providerBadge + '</span>' +
+            '</div>' +
+            renderNodeCard("P1_INTERACT", ns) +
+            renderVerticalConnector(ns.P1_INTERACT) +
+            renderNodeCard("P1_OBVIOUS", ns) +
+            renderVerticalConnector(ns.P1_OBVIOUS) +
+            renderNodeCard("P2_SYNTHETIC", ns) +
+            renderSplitConnector(
+              state.p2HasMedia === false ? "pending" : ns.P2_SYNTHETIC,
+              state.p2HasText === false ? "pending" : ns.P2_SYNTHETIC
+            ) +
+            '<div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">' +
+              '<div class="' + (state.p2HasMedia === false ? 'opacity-45' : '') + '">' +
+                renderNodeCard("P2_MEDIA", ns) +
+              '</div>' +
+              '<div class="' + (state.p2HasText === false ? 'opacity-45' : '') + '">' +
+                renderNodeCard("P2_TEXT", ns) +
+              '</div>' +
+            '</div>' +
+          '</div>' +
+
+          '<div class="bg-white/90 rounded-2xl border border-slate-200 p-4 space-y-1 ' + (state.isDeployer === false ? 'opacity-45' : '') + '">' +
+            '<div class="flex items-center justify-between border-b border-slate-100 pb-2 mb-2">' +
+              '<span class="text-xs font-bold uppercase tracking-wider text-indigo-700">Deployer Branch · Art. 50(3) &amp; 50(4)</span>' +
+              '<span class="text-[11px] text-slate-500">' + deployerBadge + '</span>' +
+            '</div>' +
+            renderNodeCard("D1_EMOTION", ns) +
+            renderVerticalConnector(ns.D1_EMOTION) +
+            renderNodeCard("D2_MODALITY", ns) +
+            renderSplitConnector(
+              state.d2HasMedia === false ? "pending" : ns.D2_MODALITY,
+              state.d2HasText === false ? "pending" : ns.D2_MODALITY
+            ) +
+            '<div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">' +
+              '<div class="space-y-1 ' + (state.d2HasMedia === false ? 'opacity-45' : '') + '">' +
+                renderNodeCard("D2_DEEPFAKE", ns) +
+                renderVerticalConnector(ns.D2_DEEPFAKE) +
+                renderNodeCard("D2_ARTISTIC", ns) +
+              '</div>' +
+              '<div class="space-y-1 ' + (state.d2HasText === false ? 'opacity-45' : '') + '">' +
+                renderNodeCard("D3_PUBLIC_TEXT", ns) +
+                renderVerticalConnector(ns.D3_PUBLIC_TEXT) +
+                renderNodeCard("D3_EDITORIAL", ns) +
+              '</div>' +
+            '</div>' +
+          '</div>' +
+        '</div>';
+
+      const sel = TREE_NODES[state.selectedNodeId] || TREE_NODES.ROLE;
+      const inspector = document.getElementById("node-inspector");
+      inspector.innerHTML =
+        '<div class="flex flex-wrap items-start justify-between gap-2 pb-3 border-b border-slate-100">' +
+          '<div>' +
+            '<span class="text-xs font-bold text-indigo-600">' + escapeHtml(sel.code) + '</span>' +
+            '<h3 class="text-base font-bold text-slate-900 mt-0.5">' + escapeHtml(sel.title) + '</h3>' +
+          '</div>' +
+          '<div class="flex items-center gap-2">' +
+            (sel.judgment ? '<span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-100 text-amber-900 border border-amber-300">Judgment Call · Escalate Grey Areas</span>' : '') +
+            (sel.guidanceRef ? '<button onclick="openGuidanceSection(\'' + sel.guidanceRef + '\')" class="px-3 py-1 rounded-lg text-xs font-semibold bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 transition">View Guidance Examples</button>' : '') +
+          '</div>' +
+        '</div>' +
+        '<p class="text-xs sm:text-sm text-slate-800 mt-3 leading-relaxed font-medium">' + escapeHtml(sel.summary) + '</p>' +
+        '<p class="text-xs text-slate-600 mt-2 leading-relaxed">' + escapeHtml(sel.details) + '</p>';
+    }
+
+    function renderGuidanceCards(filterText) {
+      const q = (filterText || "").trim().toLowerCase();
+      const container = document.getElementById("guidance-cards");
+      const filtered = GUIDANCE_SECTIONS.filter(function (sec) {
+        if (!q) return true;
+        const hay = [sec.badge, sec.title, sec.summary, sec.note].concat(sec.inScope, sec.outScope).join(" ").toLowerCase();
+        return hay.indexOf(q) !== -1;
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = '<div class="bg-white rounded-2xl border border-slate-200 p-6 text-center text-sm text-slate-500">No guidance sections match "' + escapeHtml(filterText) + '".</div>';
+        return;
+      }
+
+      container.innerHTML = filtered.map(function (sec, idx) {
+        const isOpen = (idx === 0 || q.length > 0) ? "open" : "";
+        return (
+          '<details id="guide-' + sec.id + '" ' + isOpen + ' class="group bg-white rounded-2xl border border-slate-200 overflow-hidden">' +
+            '<summary class="px-5 py-4 cursor-pointer list-none flex items-center justify-between gap-3 hover:bg-slate-50 transition">' +
+              '<div>' +
+                '<span class="text-[11px] font-semibold text-indigo-600">' + escapeHtml(sec.badge) + '</span>' +
+                '<h3 class="text-sm sm:text-base font-bold text-slate-900 mt-0.5">' + escapeHtml(sec.title) + '</h3>' +
+              '</div>' +
+              '<span class="text-xs font-medium text-slate-500 group-open:rotate-180 transition-transform">&#9660;</span>' +
+            '</summary>' +
+            '<div class="px-5 pb-5 pt-2 border-t border-slate-100 space-y-4">' +
+              '<p class="text-xs sm:text-sm text-slate-700 leading-relaxed">' + escapeHtml(sec.summary) + '</p>' +
+              '<div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">' +
+                '<div class="bg-rose-50/60 border border-rose-200/80 rounded-xl p-3.5">' +
+                  '<div class="text-xs font-bold text-rose-900 mb-2">' + escapeHtml(sec.inScopeTitle) + '</div>' +
+                  '<ul class="space-y-1.5 text-xs text-slate-700 list-disc pl-4 leading-relaxed">' +
+                    sec.inScope.map(function (item) { return '<li>' + escapeHtml(item) + '</li>'; }).join("") +
+                  '</ul>' +
+                '</div>' +
+                '<div class="bg-emerald-50/60 border border-emerald-200/80 rounded-xl p-3.5">' +
+                  '<div class="text-xs font-bold text-emerald-900 mb-2">' + escapeHtml(sec.outScopeTitle) + '</div>' +
+                  '<ul class="space-y-1.5 text-xs text-slate-700 list-disc pl-4 leading-relaxed">' +
+                    sec.outScope.map(function (item) { return '<li>' + escapeHtml(item) + '</li>'; }).join("") +
+                  '</ul>' +
+                '</div>' +
+              '</div>' +
+              '<div class="text-xs text-slate-600 bg-slate-100/80 px-3.5 py-2.5 rounded-xl border border-slate-200">' +
+                '<strong class="font-semibold text-slate-800">Note:</strong> ' + escapeHtml(sec.note) +
+              '</div>' +
+            '</div>' +
+          '</details>'
+        );
+      }).join("");
+    }
+
+    function filterGuidanceCards(val) {
+      renderGuidanceCards(val);
+    }
+
+    function renderSummary() {
+      const evaluation = evaluateState(state);
+      const roles = [state.isProvider ? "Provider (Art. 3(3), EU AI Act)" : null, state.isDeployer ? "Deployer (Art. 3(4), EU AI Act)" : null].filter(Boolean);
+      const today = "8 December 2026";
+
+      document.getElementById("counter-obligations").textContent = evaluation.obligations.length + " Obligation" + (evaluation.obligations.length === 1 ? "" : "s");
+      document.getElementById("counter-escalations").textContent = evaluation.escalations.length + " Escalation" + (evaluation.escalations.length === 1 ? "" : "s");
+      document.getElementById("summary-badge").textContent = evaluation.obligations.length + evaluation.escalations.length;
+
+      const escalationsHtml = evaluation.escalations.length > 0
+        ? '<div class="rounded-xl bg-amber-50 border border-amber-300 p-4 space-y-2.5">' +
+            '<div class="text-amber-900 font-bold text-sm">Legal Escalations (' + evaluation.escalations.length + ')</div>' +
+            '<ul class="space-y-2 text-xs text-amber-950">' +
+              evaluation.escalations.map(function (esc) {
+                return (
+                  '<li class="bg-white/80 rounded-lg p-2.5 border border-amber-200">' +
+                    '<div class="font-bold text-amber-900">' + escapeHtml(esc.citation) + '</div>' +
+                    '<div class="mt-0.5 leading-relaxed">' + escapeHtml(esc.reason) + '</div>' +
+                  '</li>'
+                );
+              }).join("") +
+            '</ul>' +
+          '</div>'
+        : '<div class="rounded-xl bg-slate-50 border border-slate-200 px-4 py-3 text-xs text-slate-600 flex items-center justify-between">' +
+            '<span><strong class="text-slate-800">Legal Escalation Status:</strong> No borderline judgment calls escalated.</span>' +
+            '<span class="text-emerald-700 font-semibold">None</span>' +
+          '</div>';
+
+      const obligationsHtml = evaluation.obligations.length > 0
+        ? '<div class="space-y-3">' +
+            evaluation.obligations.map(function (ob) {
+              return (
+                '<div class="rounded-xl border border-rose-200 bg-rose-50/40 p-4 space-y-1.5">' +
+                  '<div class="flex flex-wrap items-center justify-between gap-2">' +
+                    '<span class="text-xs font-bold text-rose-800">' + escapeHtml(ob.article) + '</span>' +
+                    '<span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-rose-100 text-rose-800">Applicable</span>' +
+                  '</div>' +
+                  '<div class="text-sm font-bold text-slate-900">' + escapeHtml(ob.title) + '</div>' +
+                  '<p class="text-xs text-slate-700 leading-relaxed">' + escapeHtml(ob.requirement) + '</p>' +
+                  '<div class="text-xs text-slate-700 bg-white rounded-lg p-2.5 border border-rose-100 leading-relaxed">' +
+                    '<strong class="font-semibold text-slate-900">How to Inform &amp; Implementation:</strong> ' + escapeHtml(ob.howToInform) +
+                  '</div>' +
+                '</div>'
+              );
+            }).join("") +
+          '</div>'
+        : '<div class="rounded-xl border border-emerald-200 bg-emerald-50/50 p-4 text-xs text-emerald-900">' +
+            (evaluation.isComplete
+              ? 'No Article 50, EU AI Act disclosure or marking obligations triggered based on confirmed responses and exemptions.'
+              : 'No obligations triggered yet—answer the questions in the chat panel to complete scoping.') +
+          '</div>';
+
+      const auditRowsHtml = evaluation.auditLog.map(function (row) {
+        const badgeMap = {
+          PASS: "bg-slate-100 text-slate-700",
+          EXEMPT: "bg-emerald-100 text-emerald-800",
+          OBLIGATION: "bg-rose-100 text-rose-800",
+          ESCALATE: "bg-amber-100 text-amber-900",
+          PENDING: "bg-indigo-100 text-indigo-700"
+        };
+        const badgeCls = badgeMap[row.status] || "bg-slate-100 text-slate-700";
+        return (
+          '<tr>' +
+            '<td class="py-2 px-3 font-semibold text-slate-800">' + escapeHtml(row.step) + '</td>' +
+            '<td class="py-2 px-3 text-slate-600">' + escapeHtml(row.citation) + '</td>' +
+            '<td class="py-2 px-3"><span class="px-2 py-0.5 rounded-full text-[10px] font-bold ' + badgeCls + '">' + escapeHtml(row.status) + '</span></td>' +
+            '<td class="py-2 px-3 text-slate-700 leading-relaxed">' + escapeHtml(row.text) + '</td>' +
+          '</tr>'
+        );
+      }).join("");
+
+      const summaryEl = document.getElementById("printable-summary");
+      summaryEl.innerHTML =
+        '<div class="border-b border-slate-200 pb-4 flex flex-wrap items-start justify-between gap-4">' +
+          '<div>' +
+            '<div class="text-[11px] font-bold uppercase tracking-wider text-indigo-600">EU AI Act (Regulation (EU) 2024/1689) · Article 50 Transparency Scoping</div>' +
+            '<h1 class="text-xl font-bold text-slate-900 mt-1">' + escapeHtml(state.systemName) + '</h1>' +
+            '<p class="text-xs text-slate-500 mt-1">Benchmark: European Commission Guidelines C(2026) 7702 final (5 Nov 2026) &amp; Code of Practice (10 Jun 2026)</p>' +
+          '</div>' +
+          '<div class="text-right text-xs text-slate-600 space-y-1">' +
+            '<div><span class="font-semibold text-slate-800">Date:</span> ' + today + '</div>' +
+            '<div><span class="font-semibold text-slate-800">Status:</span> ' + (evaluation.isComplete ? 'Complete' : 'In Progress') + '</div>' +
+            '<div><span class="font-semibold text-slate-800">Role(s):</span> ' + (roles.length ? escapeHtml(roles.join(" & ")) : 'Not yet selected') + '</div>' +
+          '</div>' +
+        '</div>' +
+        escalationsHtml +
+        '<div class="space-y-3">' +
+          '<h2 class="text-sm font-bold uppercase tracking-wider text-slate-800">1. Applicable Article 50, EU AI Act Obligations</h2>' +
+          obligationsHtml +
+        '</div>' +
+        '<div class="space-y-2.5">' +
+          '<h2 class="text-sm font-bold uppercase tracking-wider text-slate-800">2. Step-by-Step Audit Log</h2>' +
+          '<div class="overflow-hidden rounded-xl border border-slate-200">' +
+            '<table class="w-full text-left border-collapse text-xs">' +
+              '<thead class="bg-slate-100 text-slate-700 font-semibold">' +
+                '<tr>' +
+                  '<th class="py-2 px-3 border-b border-slate-200 w-16">Step</th>' +
+                  '<th class="py-2 px-3 border-b border-slate-200 w-40">Citation</th>' +
+                  '<th class="py-2 px-3 border-b border-slate-200 w-24">Outcome</th>' +
+                  '<th class="py-2 px-3 border-b border-slate-200">Audit Rationale</th>' +
+                '</tr>' +
+              '</thead>' +
+              '<tbody class="divide-y divide-slate-100">' + auditRowsHtml + '</tbody>' +
+            '</table>' +
+          '</div>' +
+        '</div>' +
+        '<div class="pt-2 border-t border-slate-100 text-[11px] text-slate-500">' +
+          'This tool is for informational purposes only and does not constitute formal legal advice. Please seek legal counsel before relying on the results of this tool. Developer: Sam Jungyun Choi · v1.0 (8 Dec 2026).' +
+        '</div>';
+    }
+
+    function renderAll() {
+      renderChat();
+      renderFlowchartAndInspector();
+      renderSummary();
+    }
+
+    // =========================================================================
+    // 8. NAVIGATION, README MODAL, CLIPBOARD & TOAST HELPERS
+    // =========================================================================
+    function toggleReadme(show) {
+      const modal = document.getElementById("readme-modal");
+      if (show) {
+        modal.classList.remove("hidden");
+      } else {
+        modal.classList.add("hidden");
+      }
+    }
+
+    function switchTab(tabName) {
+      state.activeTab = tabName;
+      ["tree", "guidance", "summary"].forEach(function (t) {
+        const panel = document.getElementById("tab-" + t);
+        const btn = document.getElementById("tab-btn-" + t);
+        if (t === tabName) {
+          panel.classList.remove("hidden");
+          btn.classList.add("border-indigo-600", "text-indigo-600", "font-semibold");
+          btn.classList.remove("border-transparent", "text-slate-600", "font-medium");
+        } else {
+          panel.classList.add("hidden");
+          btn.classList.remove("border-indigo-600", "text-indigo-600", "font-semibold");
+          btn.classList.add("border-transparent", "text-slate-600", "font-medium");
+        }
+      });
+      setMobileView("workspace");
+    }
+
+    function setMobileView(view) {
+      const chatPanel = document.getElementById("panel-chat");
+      const workPanel = document.getElementById("panel-workspace");
+      const mobChat = document.getElementById("mob-tab-chat");
+      const mobWork = document.getElementById("mob-tab-workspace");
+
+      if (view === "chat") {
+        chatPanel.classList.remove("hidden");
+        workPanel.classList.add("hidden");
+        workPanel.classList.remove("flex");
+        mobChat.classList.add("bg-indigo-600", "text-white");
+        mobChat.classList.remove("text-slate-300");
+        mobWork.classList.remove("bg-indigo-600", "text-white");
+        mobWork.classList.add("text-slate-300");
+      } else {
+        chatPanel.classList.add("hidden");
+        workPanel.classList.remove("hidden");
+        workPanel.classList.add("flex");
+        mobWork.classList.add("bg-indigo-600", "text-white");
+        mobWork.classList.remove("text-slate-300");
+        mobChat.classList.remove("bg-indigo-600", "text-white");
+        mobChat.classList.add("text-slate-300");
+      }
+    }
+
+    function selectNode(nodeId) {
+      state.selectedNodeId = nodeId;
+      renderFlowchartAndInspector();
+    }
+
+    function openGuidanceSection(secId) {
+      const searchInput = document.getElementById("guidance-search");
+      if (searchInput && searchInput.value) {
+        searchInput.value = "";
+        renderGuidanceCards("");
+      }
+      switchTab("guidance");
+      const el = document.getElementById("guide-" + secId);
+      if (el) {
+        el.open = true;
+        el.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    }
+
+    function copySummaryToClipboard() {
+      const evaluation = evaluateState(state);
+      const roles = [state.isProvider ? "Provider" : null, state.isDeployer ? "Deployer" : null].filter(Boolean);
+      const lines = [
+        "EU AI ACT ARTICLE 50 TRANSPARENCY SCOPING SUMMARY",
+        "System: " + state.systemName,
+        "Role(s): " + (roles.length ? roles.join(" & ") : "Not selected"),
+        "Benchmark: Commission Guidelines C(2026) 7702 final (5 Nov 2026) & Code of Practice (10 Jun 2026)",
+        "",
+        "LEGAL ESCALATIONS (" + evaluation.escalations.length + "):",
+        (evaluation.escalations.length
+          ? evaluation.escalations.map(function (e) { return "- (" + e.citation + ") " + e.reason; }).join("\n")
+          : "- None"),
+        "",
+        "APPLICABLE OBLIGATIONS (" + evaluation.obligations.length + "):",
+        (evaluation.obligations.length
+          ? evaluation.obligations.map(function (o) { return "- (" + o.article + ") " + o.title + ": " + o.requirement + " (" + o.howToInform + ")"; }).join("\n")
+          : "- None"),
+        "",
+        "AUDIT LOG:",
+        evaluation.auditLog.map(function (a) { return "- " + a.step + " (" + a.citation + ") " + a.status + ": " + a.text; }).join("\n")
+      ];
+
+      const textarea = document.createElement("textarea");
+      textarea.value = lines.join("\n");
+      document.body.appendChild(textarea);
+      textarea.select();
+      document.execCommand("copy");
+      document.body.removeChild(textarea);
+      showToast("Summary & audit log copied to clipboard");
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      document.getElementById("toast-message").textContent = msg;
+      toast.classList.remove("hidden");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () {
+        toast.classList.add("hidden");
+      }, 2600);
+    }
+
+    function initChat() {
+      const first = getNextStep(state);
+      state.messages = [
+        {
+          sender: "agent",
+          text: first.text,
+          examples: first.examples || null,
+          refs: first.refs,
+          guidanceRef: first.guidanceRef
+        }
+      ];
+    }
+
+    // Boot application
+    renderGuidanceCards("");
+    initChat();
+    renderAll();
+  </script>
+</body>
+</html>
